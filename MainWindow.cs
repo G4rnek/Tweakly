@@ -25,8 +25,8 @@ public static class Program
 public sealed class MainWindow : Window
 {
     readonly WebView2 web = new();
-    readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromSeconds(1) };
-    readonly SystemMonitor mon = new();
+    readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromSeconds(2) };
+    readonly Temps temps = new();
     bool busy, ready;
 
     [DllImport("dwmapi.dll")]
@@ -63,7 +63,7 @@ public sealed class MainWindow : Window
         Loaded += async (_, _) => await InitAsync();
         StateChanged += (_, _) => { FitEdges(); OnStateChanged(); };
         timer.Tick += async (_, _) => await TickAsync();
-        Closed += (_, _) => { timer.Stop(); mon.Dispose(); };
+        Closed += (_, _) => { timer.Stop(); temps.Dispose(); };
     }
 
     /// <summary>Margines przy krawędziach: uchwyt do zmiany rozmiaru, a po maksymalizacji kompensacja ramki.</summary>
@@ -177,7 +177,7 @@ public sealed class MainWindow : Window
         busy = true;
         try
         {
-            var s = await Task.Run(mon.Sample);
+            var s = await Task.Run(() => new { temps = temps.Read() });
             Post(new { type = "stats", data = s });
         }
         catch { }
@@ -238,7 +238,7 @@ public static class Api
 
     public static object? Handle(string cmd, JsonElement a) => cmd switch
     {
-        "info" => SystemMonitor.StaticInfo(),
+        "info" => new { user = Environment.UserName },
         "scan" => Cleaner.Scan(),
         "clean" => Cleaner.Clean(a.EnumerateArray().Select(x => x.GetString()!).ToArray()),
         "tweaks" => Tweaks.List(),

@@ -1,9 +1,15 @@
-# ⚡ Tweakly
+<p align="center">
+  <img src="banner.png" alt="Tweakly" width="100%">
+</p>
 
-A Windows optimizer with a live hardware dashboard, cleanup, tweaks, an uninstaller and repair tools.
+<p align="center">
+  <a href="https://github.com/G4rnek/Tweakly/releases/latest/download/Tweakly.exe">
+    <img src="download-button.png" alt="Download Tweakly.exe" width="280">
+  </a>
+</p>
+
+A Windows optimizer with one-click help, cleanup, tweaks, an uninstaller and repair tools.
 Built with C# (.NET 9, WPF) and WebView2. No Electron.
-
-[![Download Tweakly.exe](https://img.shields.io/badge/⬇_Download-Tweakly.exe-D97757?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/G4rnek/Tweakly/releases/latest/download/Tweakly.exe)
 
 64-bit Windows 10 and 11. No .NET installation needed.
 If Windows SmartScreen appears, click **More info → Run anyway**. The app is not code-signed yet.
@@ -14,7 +20,7 @@ If Windows SmartScreen appears, click **More info → Run anyway**. The app is n
 
 | Tab | What it does |
 |---|---|
-| **Dashboard** | CPU, GPU, RAM, network, drives and temperatures, live |
+| **Dashboard** | One button that cleans temporary files, flushes DNS, optimizes drives and restarts Explorer; temperatures below. |
 | **Easy mode** | One button that runs a set of cautious optimization steps, with undo for settings |
 | **Cleanup** | Temporary files, caches, logs and Recycle Bin, with a size scan first |
 | **Performance** | Game, system, Explorer and taskbar tweaks |
@@ -68,7 +74,7 @@ dotnet publish -c Release -o publish
 
 ## 🇵🇱 Po polsku
 
-Optymalizator Windows: podgląd podzespołów na żywo, czyszczenie, ustawienia, odinstalowywanie i naprawa systemu.
+Optymalizator Windows: szybka pomoc jednym przyciskiem, temperatury, czyszczenie, ustawienia, odinstalowywanie i naprawa systemu.
 
 - **Łatwa optymalizacja** – jeden przycisk z ostrożnymi krokami i cofaniem ustawień
 - **Czyszczenie, Wydajność, Prywatność, Usługi, Autostart**

@@ -35,7 +35,7 @@ public static class Prefs
     // "easy" to lista przełączników włączonych w Łatwej optymalizacji (do cofnięcia)
     // "navc" to zwinięte grupy menu
     static bool Valid(string key, string value) => key is "easy" or "navc"
-        ? value.Length <= 600 && value.All(c => char.IsAsciiLetterOrDigit(c) || c is '_' or ',' or '.')
+        ? value.Length <= 3000 && value.All(c => char.IsAsciiLetterOrDigit(c) || c is '_' or ',' or '.')
         : Allowed.TryGetValue(key, out var v) && v.Contains(value);
 
     static Dictionary<string, string> Load()

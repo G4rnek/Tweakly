@@ -10,7 +10,7 @@
     <ApplicationIcon>Tweakly.ico</ApplicationIcon>
     <AssemblyName>Tweakly</AssemblyName>
     <RootNamespace>Tweakly</RootNamespace>
-    <Version>3.3.1</Version>
+    <Version>3.8.0</Version>
     <!-- jeden plik .exe działający bez instalowania .NET -->
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
@@ -34,7 +34,6 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
-    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="9.0.0" />
     <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6" />
     <EmbeddedResource Include="ui\index.html" LogicalName="index.html" />
     <EmbeddedResource Include="ui\fonts\fonts.css" LogicalName="fonts.css" />

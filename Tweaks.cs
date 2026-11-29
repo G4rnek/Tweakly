@@ -126,6 +126,7 @@ public static class Tweaks
         ("diagnosticshub.standardcollector.service", "Zbieranie danych diagnostycznych", "Usługa narzędzi programistycznych", "demand"),
         ("SSDPSRV", "Wykrywanie urządzeń w sieci", "Wyłączenie ukryje urządzenia UPnP i DLNA", "demand"),
         ("TermService", "Pulpit zdalny", "Wyłącz jeśli nikt nie łączy się zdalnie z tym komputerem", "demand"),
+        ("NvTelemetryContainer", "Telemetria NVIDIA", "Zbiera dane o użyciu sterowników NVIDIA", "auto"),
         ("PhoneSvc", "Telefonia", "Obsługa telefonii w aplikacjach", "demand"),
     ];
 
@@ -297,6 +298,29 @@ public static class Tweaks
                 D(CU, @"Software\Microsoft\Windows\CurrentVersion\SearchSettings", "IsDynamicSearchBoxEnabled", 0, 1)),
             Reg("cortana", "privacy", "Wyłącz Cortanę", "Dotyczy starszych wersji Windows", true,
                 D(LM, @"SOFTWARE\Policies\Microsoft\Windows\Windows Search", "AllowCortana", 0, null)),
+            // ── pasek zadań, system i telemetria programów ──
+            Reg("tbsearch", "perf", "Ukryj wyszukiwanie na pasku zadań", "Więcej miejsca na pasku. Wyszukiwanie nadal działa z menu Start", false,
+                D(CU, @"Software\Microsoft\Windows\CurrentVersion\Search", "SearchboxTaskbarMode", 0, null)),
+            Reg("tbleft", "perf", "Pasek zadań po lewej", "Przycisk Start i ikony wyrównane do lewej (Windows 11)", false, D(CU, ADV, "TaskbarAl", 0, 1)),
+            Reg("taskview", "perf", "Ukryj przycisk widoku zadań", "Skrót Win+Tab nadal działa", false, D(CU, ADV, "ShowTaskViewButton", 0, 1)),
+            Reg("longpaths", "perf", "Obsługa długich ścieżek", "Zdejmuje limit 260 znaków w programach, które to obsługują", true,
+                D(LM, @"SYSTEM\CurrentControlSet\Control\FileSystem", "LongPathsEnabled", 1, 0)),
+            Reg("stickykeys", "perf", "Bez skrótu lepkich klawiszy", "Pięciokrotny Shift nie przerywa gry pytaniem. Działa po ponownym zalogowaniu", true,
+                Sz(CU, @"Control Panel\Accessibility\StickyKeys", "Flags", "506", "510")),
+            Reg("gamebar", "perf", "Pad nie otwiera Game Bar", "Przycisk Xbox na padzie nie uruchamia nakładki", false,
+                D(CU, @"Software\Microsoft\GameBar", "UseNexusForGameBarEnabled", 0, 1)),
+            Reg("syncads", "privacy", "Bez reklam w Eksploratorze", "Eksplorator nie pokazuje ofert OneDrive i usług Microsoftu", false,
+                D(CU, ADV, "ShowSyncProviderNotifications", 0, 1)),
+            Reg("smb1", "privacy", "Wyłącz stary protokół SMBv1", "Zwiększa bezpieczeństwo. Bardzo stare dyski sieciowe i drukarki mogą przestać działać", true,
+                D(LM, @"SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters", "SMB1", 0, null)),
+            Reg("officetel", "privacy", "Wyłącz telemetrię pakietu Office", "Office 2016 i nowszy nie wysyła danych diagnostycznych", false,
+                D(CU, @"Software\Policies\Microsoft\Office\Common\ClientTelemetry", "SendTelemetry", 3, null)),
+            Reg("firefoxtel", "privacy", "Wyłącz telemetrię Firefox", "Firefox pokaże informację o zarządzaniu przez organizację", true,
+                D(LM, @"SOFTWARE\Policies\Mozilla\Firefox", "DisableTelemetry", 1, null)),
+            Reg("chrometel", "privacy", "Wyłącz statystyki Google Chrome", "Chrome pokaże informację o zarządzaniu przez organizację", true,
+                D(LM, @"SOFTWARE\Policies\Google\Chrome", "MetricsReportingEnabled", 0, null)),
+            Reg("vstel", "privacy", "Wyłącz telemetrię Visual Studio", "Visual Studio nie wysyła statystyk użycia", false,
+                D(LM, @"SOFTWARE\Policies\Microsoft\VisualStudio\SQM", "OptIn", 0, null)),
         };
         foreach (var s in Services)
         {
@@ -368,7 +392,9 @@ public static class Actions
             }
             case "explorer":
                 Sys.Run("taskkill", "/f /im explorer.exe");
-                Process.Start(new ProcessStartInfo(Sys.Full("explorer.exe")) { UseShellExecute = true });
+                Thread.Sleep(2500); // Windows zwykle sam wznawia powłokę
+                if (Process.GetProcessesByName("explorer").Length == 0)
+                    Process.Start(new ProcessStartInfo(Sys.Full("explorer.exe")) { UseShellExecute = true });
                 return "Eksplorator uruchomiony ponownie";
             default:
                 throw new InvalidOperationException("Nieznana akcja");
