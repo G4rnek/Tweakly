@@ -375,7 +375,7 @@ public static class Actions
                 }
                 catch (System.ComponentModel.Win32Exception) { code = -1; }
                 if (Temps.PawnIO) return "Zainstalowano PawnIO — uruchom Tweakly ponownie";
-                Process.Start(new ProcessStartInfo("https://pawnio.eu/") { UseShellExecute = true });
+                Web.Open("https://pawnio.eu/");
                 throw new InvalidOperationException($"Nie udało się zainstalować automatycznie. Otwarto pawnio.eu: kod {code}");
             }
             case "rstrui":

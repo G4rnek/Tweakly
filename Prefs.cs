@@ -34,7 +34,10 @@ public static class Prefs
 
     // "easy" to lista przełączników włączonych w Łatwej optymalizacji (do cofnięcia)
     // "navc" to zwinięte grupy menu
-    static bool Valid(string key, string value) => key is "easy" or "navc"
+    // "tbw" to wpisane przez użytkownika limity zapisu dysków: nazwa=TB;nazwa=TB
+    static bool Valid(string key, string value) => key == "tbw"
+        ? value.Length <= 2000 && value.All(c => char.IsAsciiLetterOrDigit(c) || c is '=' or ';' or '.')
+        : key is "easy" or "navc"
         ? value.Length <= 3000 && value.All(c => char.IsAsciiLetterOrDigit(c) || c is '_' or ',' or '.')
         : Allowed.TryGetValue(key, out var v) && v.Contains(value);
 

@@ -184,9 +184,11 @@ public sealed class MainWindow : Window
         finally { busy = false; }
     }
 
+    static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+
     void Post(object o)
     {
-        try { web.CoreWebView2?.PostWebMessageAsJson(JsonSerializer.Serialize(o)); } catch { }
+        try { web.CoreWebView2?.PostWebMessageAsJson(JsonSerializer.Serialize(o, Json)); } catch { }
     }
 
     async void OnMessage(object? sender, CoreWebView2WebMessageReceivedEventArgs e)
@@ -252,11 +254,8 @@ public static class Api
         "repairStart" => Repair.Start(a.GetString()!),
         "repairStatus" => Repair.Status(),
         "points" => RestorePoints.List(),
-        "diskHealth" => Disks.Health(),
-        "diskDrives" => Disks.Drives(),
-        "diskScan" => Disks.Scan(a.GetString()!),
-        "diskShow" => Disks.Show(a.GetInt32()),
-        "diskOpen" => Disks.Open(a.GetInt32()),
+        "diskHealth" => DiskSmart.Read(),
+        "tbwSearch" => DiskSmart.SearchTbw(a.GetString()!),
         "store" => AppStore.List(),
         "storeIcons" => AppStore.Icons(),
         "storeInstall" => AppStore.Install(a.GetString()!),
