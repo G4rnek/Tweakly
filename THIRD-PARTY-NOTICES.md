@@ -15,6 +15,10 @@ Tweakly uses the libraries below, unmodified, as NuGet packages. Each stays unde
 
 MPL-2.0 text: https://www.mozilla.org/MPL/2.0/
 
-Fonts (Inter, Source Serif 4, SIL Open Font License) are loaded from Google Fonts at run time. Interface icons are based on Lucide (https://lucide.dev, ISC License).
+Fonts Inter and Source Serif 4 are bundled unmodified under the SIL Open Font License 1.1 (https://openfontlicense.org). Copyright notices are embedded in the font files. Interface icons are based on Lucide (https://lucide.dev, ISC License).
 
 The released executable is self-contained: the .NET runtime is included (MIT, https://github.com/dotnet/runtime).
+
+## Application icons
+
+Icons in `ui/appicons` only identify the apps offered in the Install apps tab. All logos and trademarks belong to their owners; Tweakly is not affiliated with them. Sources: dashboard-icons (https://github.com/homarr-labs/dashboard-icons, Apache-2.0) and the vendors' own websites.

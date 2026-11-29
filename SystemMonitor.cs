@@ -183,7 +183,7 @@ public sealed class SystemMonitor : IDisposable
     {
         try
         {
-            var psi = new ProcessStartInfo("netsh", "wlan show interfaces")
+            var psi = new ProcessStartInfo(Sys.Full("netsh"), "wlan show interfaces")
             { RedirectStandardOutput = true, UseShellExecute = false, CreateNoWindow = true };
             using var p = Process.Start(psi)!;
             var output = p.StandardOutput.ReadToEnd();

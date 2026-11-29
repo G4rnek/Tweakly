@@ -4,9 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tweakly</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<style>/*FONTS*/.risk{display:inline-flex;align-items:center;gap:5px;padding:1px 8px 1px 7px;border-radius:10px;font-size:10.5px;font-weight:600;white-space:nowrap;color:var(--rc);background:color-mix(in srgb,var(--rc) 14%,transparent)}
+.risk::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rc)}
+.risk.ok{--rc:#6fbf73}.risk.warn{--rc:#e0b02f}.risk.bad{--rc:#ec6a5e}
+[data-theme=light] .risk.ok{--rc:#2f7d38}[data-theme=light] .risk.warn{--rc:#8a6500}[data-theme=light] .risk.bad{--rc:#c0392b}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px;font-size:12px;color:var(--muted)}.legend>span{display:inline-flex;align-items:center;gap:7px}
+nav button.ngrp{justify-content:space-between;height:26px;margin-top:6px;font-size:11.5px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
+nav button.ngrp svg{width:14px;height:14px;color:var(--faint);transition:transform .2s}nav button.ngrp:hover svg{transform:none}nav button.ngrp.closed svg{transform:rotate(-90deg)}
+nav button[hidden]{display:none}
+nav button,nav .pill{height:28px}
+nav button.ngrp{height:23px;margin-top:3px}
+#p-clean .legend{margin:12px 0 4px}
+nav button,nav .pill{height:26px}nav button.ngrp{height:21px;margin-top:2px}nav button{font-size:12.5px}
+#in-list .row{padding:9px 14px}
+</style>
 <style>
 :root{
   --bg:#262624; --side:#1f1e1d; --card:#30302e; --card2:#3a3a37; --hover:#363633; --line:#3d3d39; --line2:#4a4a45;
@@ -185,10 +196,8 @@ svg.spk .ar{fill:var(--accent-soft)}
 .hero .row-btns{margin-left:auto}
 .shim{height:12px;width:70px;border-radius:6px;background:linear-gradient(90deg,var(--card2) 0,var(--hover) 50%,var(--card2) 100%);background-size:200% 100%;animation:shim 1.2s linear infinite;display:inline-block}
 @keyframes shim{to{background-position:-200% 0}}
-.note{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:var(--r);background:var(--accent-soft);border:1px solid rgba(217,119,87,.25);margin-bottom:18px;font-size:13px;animation:rise .45s var(--ease) both}
-.note svg{color:var(--accent)}.note .btn{margin-left:auto;height:32px}
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-@media (max-width:1180px){.tools{grid-template-columns:repeat(2,1fr)}}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:1180px){.tools{grid-template-columns:repeat(3,1fr)}}
 .tool{text-align:left;display:flex;flex-direction:column;gap:6px;padding:16px;cursor:pointer}
 .tool svg{color:var(--accent);margin-bottom:4px;transition:transform .35s var(--spring)}
 .tool:hover svg{transform:scale(1.12) rotate(-6deg)}
@@ -309,6 +318,19 @@ nav{overflow-y:auto;min-height:0;flex:0 1 auto;gap:1px}nav button,nav .pill{heig
 .spk-w{position:absolute;left:0;top:0;bottom:0;width:101.695%;will-change:transform}
 #p-home .spk-w{top:8px}
 #p-home .spark-c svg.spk{height:100%}
+.risk{display:inline-flex;align-items:center;gap:5px;padding:1px 8px 1px 7px;border-radius:10px;font-size:10.5px;font-weight:600;white-space:nowrap;color:var(--rc);background:color-mix(in srgb,var(--rc) 14%,transparent)}
+.risk::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rc)}
+.risk.ok{--rc:#6fbf73}.risk.warn{--rc:#e0b02f}.risk.bad{--rc:#ec6a5e}
+[data-theme=light] .risk.ok{--rc:#2f7d38}[data-theme=light] .risk.warn{--rc:#8a6500}[data-theme=light] .risk.bad{--rc:#c0392b}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px;font-size:12px;color:var(--muted)}.legend>span{display:inline-flex;align-items:center;gap:7px}
+nav button.ngrp{justify-content:space-between;height:26px;margin-top:6px;font-size:11.5px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
+nav button.ngrp svg{width:14px;height:14px;color:var(--faint);transition:transform .2s}nav button.ngrp:hover svg{transform:none}nav button.ngrp.closed svg{transform:rotate(-90deg)}
+nav button[hidden]{display:none}
+nav button,nav .pill{height:28px}
+nav button.ngrp{height:23px;margin-top:3px}
+#p-clean .legend{margin:12px 0 4px}
+nav button,nav .pill{height:26px}nav button.ngrp{height:21px;margin-top:2px}nav button{font-size:12.5px}
+#in-list .row{padding:9px 14px}
 </style>
 </head>
 <body>
@@ -325,7 +347,6 @@ nav{overflow-y:auto;min-height:0;flex:0 1 auto;gap:1px}nav button,nav .pill{heig
   <div class="dock">
     <button id="dk-bin" title="Kosz"><svg class="ic" viewBox="0 0 24 24" data-i="trash"></svg><span class="cnt" id="bin-n" hidden></span></button>
     <button id="dk-theme" title="Zmień motyw"><svg class="ic" viewBox="0 0 24 24" data-i="moon"></svg></button>
-    <button data-act="restore" title="Punkt przywracania"><span class="sp"></span><svg class="ic" viewBox="0 0 24 24" data-i="shield"></svg></button>
     <button data-go="settings" title="Ustawienia"><svg class="ic" viewBox="0 0 24 24" data-i="settings"></svg></button>
     <div class="pop" id="bin-pop" hidden><b>Kosz</b><span id="bin-info"></span>
       <div class="bar-btns"><button class="btn" id="bin-open">Otwórz</button><button class="btn pri" id="bin-empty">Opróżnij</button></div></div>
@@ -415,38 +436,34 @@ nav{overflow-y:auto;min-height:0;flex:0 1 auto;gap:1px}nav button,nav .pill{heig
         <button class="btn pri" id="cl-go"><span class="sp"></span><svg class="ic" viewBox="0 0 24 24" data-i="clean"></svg>Wyczyść</button>
       </div>
     </div>
-    <div class="cols" id="cl-list" style="margin-top:10px"></div>
+    <div class="legend"></div><div class="cols" id="cl-list" style="margin-top:10px"></div>
   </section>
 
   <!-- WYDAJNOŚĆ -->
   <section class="page" id="p-perf">
     <h2>Wydajność</h2>
     <p class="lead">Ustawienia, które przyspieszają system i gry.</p>
-    <div data-note></div>
     <div class="tools">
       <button class="card tool hov" data-act="trim" style="--i:0"><svg class="ic" viewBox="0 0 24 24" data-i="disk"></svg><b>Optymalizuj dyski</b><span>TRIM dla SSD, defragmentacja HDD</span></button>
       <button class="card tool hov" data-act="dns" style="--i:1"><svg class="ic" viewBox="0 0 24 24" data-i="globe"></svg><b>Wyczyść DNS</b><span>Pomaga przy problemach ze stronami</span></button>
       <button class="card tool hov" data-act="explorer" style="--i:2"><svg class="ic" viewBox="0 0 24 24" data-i="refresh"></svg><b>Restart Eksploratora</b><span>Zastosuj zmiany bez wylogowania</span></button>
-      <button class="card tool hov" data-act="restore" style="--i:3"><svg class="ic" viewBox="0 0 24 24" data-i="shield"></svg><b>Punkt przywracania</b><span>Kopia ustawień systemu</span></button>
     </div>
     <div class="sec">Ustawienia</div>
-    <div class="cols" data-group="perf"></div>
+    <div class="legend"></div><div class="cols" data-group="perf"></div>
   </section>
 
   <!-- PRYWATNOŚĆ -->
   <section class="page" id="p-privacy">
     <h2>Prywatność</h2>
     <p class="lead">Ogranicz dane, które Windows zbiera i wysyła.</p>
-    <div data-note></div>
-    <div class="cols" data-group="privacy"></div>
+    <div class="legend"></div><div class="cols" data-group="privacy"></div>
   </section>
 
   <!-- USŁUGI -->
   <section class="page" id="p-services">
     <h2>Usługi</h2>
     <p class="lead">Włączony przełącznik oznacza, że usługa jest <b>wyłączona</b>. Każdą zmianę można cofnąć.</p>
-    <div data-note></div>
-    <div class="cols" data-group="services"></div>
+    <div class="legend"></div><div class="cols" data-group="services"></div>
   </section>
 
   <!-- AUTOSTART -->
@@ -495,6 +512,14 @@ nav{overflow-y:auto;min-height:0;flex:0 1 auto;gap:1px}nav button,nav .pill{heig
     <div class="cols" id="da-out"></div>
   </section>
 
+  <!-- POBIERANIE -->
+  <section class="page" id="p-install">
+    <div class="hdr"><div><h2>Pobieranie aplikacji</h2><p class="lead">Popularne programy instalowane z oficjalnych źródeł przez winget.</p></div>
+      <div class="row-btns"><button class="btn pri" id="in-go" disabled><span class="sp"></span><svg class="ic" viewBox="0 0 24 24" data-i="download"></svg><span id="in-count">Zainstaluj zaznaczone</span></button></div></div>
+    <input class="search" id="in-q" type="search" autocomplete="off">
+    <div class="cols" id="in-list"></div>
+  </section>
+
   <!-- AKTUALIZACJE -->
   <section class="page" id="p-upd">
     <div class="hdr"><div><h2>Aktualizacje</h2><p class="lead">Nowsze wersje programów dostępne przez winget.</p></div>
@@ -541,11 +566,9 @@ nav{overflow-y:auto;min-height:0;flex:0 1 auto;gap:1px}nav button,nav .pill{heig
         <div class="seg" id="theme-seg"><div class="knob"></div><button data-t="system">Systemowy</button><button data-t="dark">Ciemny</button><button data-t="light">Jasny</button></div></div>
       <div class="row"><div class="row-t"><div class="row-n">Animacje</div><div class="row-d">Wyłącz, aby zużywać jeszcze mniej zasobów</div></div>
         <label class="sw"><input type="checkbox" id="anim-sw" checked><span></span></label></div>
-      <div class="row"><div class="row-t"><div class="row-n">Punkt przywracania systemu</div><div class="row-d">Zalecany przed zmianą usług i rejestru</div></div>
-        <button class="btn" data-act="restore"><span class="sp"></span><svg class="ic" viewBox="0 0 24 24" data-i="shield"></svg>Utwórz</button></div>
     </div>
     <div class="sec">O aplikacji</div>
-    <div class="list"><div class="row"><div class="row-t"><div class="row-n">Tweakly 3.0.1</div><div class="row-d">Lekki optymalizator Windows · .NET 9 + WebView2</div></div></div></div>
+    <div class="list"><div class="row"><div class="row-t"><div class="row-n">Tweakly 3.3.1</div><div class="row-d">Lekki optymalizator Windows · .NET 9 + WebView2</div></div></div></div>
   </section>
 </main>
 <div class="modal" id="md" hidden><div>
@@ -726,6 +749,8 @@ const EN={
  'Narzędzia sieciowe':'Network tools','Test połączenia i ustawienia DNS.':'Connection test and DNS settings.','Połączenie':'Connection','Serwery DNS':'DNS servers','Szybszy lub bardziej prywatny serwer nazw. „Automatycznie” wraca do ustawień routera.':'A faster or more private name server. “Automatic” goes back to your router settings.','Automatycznie':'Automatic','Naprawa połączenia':'Connection repair','Reset sieci':'Network reset','Czyści ustawienia Winsock i TCP/IP. Wymaga restartu.':'Resets Winsock and TCP/IP. Requires a restart.','Resetuj':'Reset','Test ping':'Ping test','Sprawdź':'Check','Test serwerów':'Test servers','Karta':'Adapter','Adres IP':'IP address','Brama':'Gateway','Brak aktywnego połączenia':'No active connection','brak odpowiedzi':'no reply','utrata':'loss','Kliknij test, aby sprawdzić opóźnienie.':'Run a test to check latency.','Zmienić serwery DNS?':'Change DNS servers?','Jeśli używasz VPN lub sieci firmowej, może to zakłócić jej działanie. Wybierz „Automatycznie”, aby cofnąć.':'This may disrupt a VPN or company network. Choose “Automatic” to undo.','Zmień':'Change','Własne ustawienia sieci (np. stały adres IP) mogą zostać utracone. Po resecie uruchom komputer ponownie.':'Custom network settings (such as a static IP) may be lost. Restart afterwards.','Nieprawidłowy adres':'Invalid address','Zmieniono serwery DNS':'DNS servers changed','Zresetowano sieć — uruchom komputer ponownie':'Network reset — restart your computer',
  'Naprawa Windows':'Windows repair','Wbudowane narzędzia systemu. Mogą działać od kilku do kilkudziesięciu minut.':'Built-in Windows tools. They may run from a few minutes to much longer.','Wynik':'Result','Sprawdź pliki systemowe (SFC)':'Check system files (SFC)','Skanuje i naprawia uszkodzone pliki Windows':'Scans and repairs damaged Windows files','Szybkie sprawdzenie obrazu (DISM)':'Quick image check (DISM)','Trwa chwilę, niczego nie zmienia':'Takes a moment, changes nothing','Dokładne skanowanie obrazu (DISM)':'Full image scan (DISM)','Szuka uszkodzeń, niczego nie zmienia':'Looks for corruption, changes nothing','Napraw obraz systemu (DISM)':'Repair system image (DISM)','Pobiera zdrowe pliki z Windows Update. Potem uruchom SFC':'Downloads healthy files from Windows Update. Run SFC afterwards','Sprawdź dysk systemowy (CHKDSK)':'Check system drive (CHKDSK)','Skan dysku bez restartu':'Scans the drive without restarting','Uruchom':'Run','działa':'running','zakończono':'finished','zakończono z błędem':'finished with an error','Narzędzie zakończyło pracę':'The tool finished','Narzędzie zgłosiło błąd':'The tool reported an error','Inne narzędzie jeszcze działa':'Another tool is still running',
  'Wersja':'Version','Zainstalowano':'Installed','Model':'Model','włączony':'enabled','Szukaj ustawień… (Ctrl+K)':'Search settings… (Ctrl+K)','Brak wyników':'No results',
+ 'Optymalizacja':'Optimization','Programy':'Programs','Narzędzia':'Tools','Sieć':'Network','Przywracanie':'Restore','Bezpieczne':'Safe','bez zauważalnych skutków':'no noticeable side effects','Uwaga':'Caution','coś może działać inaczej':'something may behave differently','Ryzykowne':'Risky','może wyłączyć potrzebną funkcję':'may disable a feature you need',
+ 'Pobieranie':'Install apps','Pobieranie aplikacji':'Install apps','Popularne programy instalowane z oficjalnych źródeł przez winget.':'Popular apps installed from official sources with winget.','Zainstaluj zaznaczone':'Install selected','Przeglądarki':'Browsers','Komunikatory':'Messaging','Przydatne narzędzia':'Handy tools','Sprzęt i testy':'Hardware and testing','Gry':'Games','Muzyka i wideo':'Music and video','zainstalowane':'installed','Zainstalować programy?':'Install these apps?','Potwierdzając, akceptujesz licencje tych programów.':'By confirming you accept the licenses of these apps.','Zainstalowano':'Installed','Instalacja nie powiodła się':'Installation failed',
  'Nieznana akcja':'Unknown action','Nieznane polecenie':'Unknown command','Przekroczono czas':'Timed out','Gotowe':'Done'
 };
 let lang=store.get('lang')==='pl'?'pl':'en';
@@ -826,16 +851,28 @@ function drives(list){const box=$('#drives');
   list.forEach((d,i)=>{const el=box.children[i],p=100*(1-d.free/d.total);el.querySelector('.r').textContent=`${fb(d.free)} ${tr('wolne z')} ${fb(d.total)}`;const b=el.querySelector('i');b.style.width=p.toFixed(1)+'%';b.classList.toggle('hi',p>90);});}
 
 /* ── nawigacja ── */
-const PAGES=[['home','Pulpit','home'],['easy','Łatwa optymalizacja','wand'],['clean','Czyszczenie','clean'],['perf','Wydajność','gauge'],['privacy','Prywatność','shield'],['services','Usługi','server'],['startup','Autostart','power'],['apps','Odinstalowywanie','trash'],['disks','Dyski','disk'],['upd','Aktualizacje','download'],['net','Narzędzia sieciowe','globe'],['repair','Naprawa Windows','tool'],['restore','Punkty przywracania','history'],['settings','Ustawienia','settings']];
-const nav=$('#nav');PAGES.forEach(([id,t,i])=>{const b=document.createElement('button');b.dataset.p=id;b.innerHTML=svg(i)+`<span>${tr(t)}</span>`;b.onclick=()=>go(id);nav.appendChild(b);});
+const PAGES=[['home','Pulpit','home'],['easy','Łatwa optymalizacja','wand'],['clean','Czyszczenie','clean'],['perf','Wydajność','gauge'],['privacy','Prywatność','shield'],['services','Usługi','server'],['startup','Autostart','power'],['install','Pobieranie','package'],['apps','Odinstalowywanie','trash'],['upd','Aktualizacje','download'],['disks','Dyski','disk'],['net','Sieć','globe'],['repair','Naprawa Windows','tool'],['restore','Przywracanie','history'],['settings','Ustawienia','settings']];
+// grupy menu: klucz to pierwsza strona grupy
+const GROUPS={clean:['opt','Optymalizacja'],startup:['prog','Programy'],disks:['tools','Narzędzia']};
+const groupOf={};
+const nav=$('#nav');{let g='';PAGES.forEach(([id,t,i])=>{
+  if(GROUPS[id]){g=GROUPS[id][0];const h=document.createElement('button');h.className='ngrp';const key=g;h.dataset.g=key;h.innerHTML=`<span>${tr(GROUPS[id][1])}</span><svg class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>`;h.onclick=()=>toggleGroup(key);nav.appendChild(h);}
+  if(id==='settings')g='';
+  groupOf[id]=g;const b=document.createElement('button');b.dataset.p=id;b.innerHTML=svg(i)+`<span>${tr(t)}</span>`;b.onclick=()=>go(id);nav.appendChild(b);});}
+const closed=new Set();
+function movePill(){const b=$(`#nav button[data-p="${cur}"]`),p=$('#pill');p.style.opacity=b&&!b.hidden?1:0;if(b&&!b.hidden)p.style.transform=`translateY(${b.offsetTop}px)`;}
+function drawGroups(){$$('#nav [data-p]').forEach(b=>b.hidden=closed.has(groupOf[b.dataset.p]));$$('#nav .ngrp').forEach(h=>{h.classList.toggle('closed',closed.has(h.dataset.g));h.setAttribute('aria-expanded',!closed.has(h.dataset.g));});movePill();}
+function toggleGroup(g){closed.has(g)?closed.delete(g):closed.add(g);store.set('navc',[...closed].join(','));drawGroups();}
 const loaded={};
 function go(p){if(!document.getElementById('p-'+p))return;cur=p;
   $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
-  const b=$(`#nav button[data-p="${p}"]`);$('#pill').style.transform=`translateY(${b.offsetTop}px)`;
+  if(closed.has(groupOf[p]))closed.delete(groupOf[p]);
+  drawGroups();
   $$('.page').forEach(x=>x.classList.remove('show'));const pg=document.getElementById('p-'+p);void pg.offsetWidth;pg.classList.add('show');$('#main').scrollTop=0;
   if(!loaded[p]){loaded[p]=1;({clean:scan,perf:()=>tweaksPage('perf'),privacy:()=>tweaksPage('privacy'),services:()=>tweaksPage('services'),apps:loadApps}[p]||(()=>{}))();}
   if(p==='startup'){loaded.startup=1;startup();}
   if(p==='restore')loadPoints();
+  if(p==='install'&&!shop)loadShop();
   if(p==='net')loadNet();
   if(p==='repair'){renderRepair();pollRepair();}
   if(p==='easy')renderEasy();
@@ -855,10 +892,17 @@ function skeleton(el,n){const two=el.classList.contains('cols'),h=Array.from({le
   el.innerHTML=two?`<div><div class="list">${h}</div></div><div><div class="list">${h}</div></div>`:h;}
 /* dwie kolumny, każda to lista sekcji [tytuł, identyfikatory]; ostatnia sekcja zbiera resztę */
 const CATS={
- clean:[[['System',['usertemp','wintemp','wu','logs','dumps','prefetch']]],[['Pamięć podręczna i Kosz',['thumbs','dx','chrome','edge','recycle']]]],
+ clean:[[['System',['usertemp','wintemp','wu','logs','dumps']]],[['Pamięć podręczna i Kosz',['thumbs','dx','chrome','edge','recycle']]]],
  perf:[[['Gry i sieć',['gamemode','hags','gamedvr','mouseaccel','netthrottle','delivery','edgeboost']],['Eksplorator i pasek zadań',['fileext','hidden','thispc','classicmenu','endtask','widgets','tbanim']]],[['System i zasilanie',['powerplan','visualfx','transparency','menudelay','bgapps','hibernate','startupdelay','powerthrottle','fastboot','autoendtasks','minanimate']]]],
  privacy:[[['Dane i śledzenie',['telemetry','adid','tailored','activity','feedback','location','typing','speech','apptrack','langlist','clipcloud','edgedata']]],[['Reklamy i dodatki',['suggestions','startrecs','bing','copilot','recall','tips','consumer','highlights','cortana']]]],
  services:[[['Telemetria i system',['svc_DiagTrack','svc_dmwappushservice','svc_SysMain','svc_WSearch','svc_WerSvc','svc_RemoteRegistry','svc_MapsBroker','svc_lfsvc','svc_TrkWks','svc_PcaSvc','svc_wisvc','svc_diagsvc','svc_diagnosticshub.standardcollector.service','svc_SSDPSRV','svc_TermService']]],[['Xbox, urządzenia i inne',['svc_XblAuthManager','svc_XblGameSave','svc_XboxNetApiSvc','svc_XboxGipSvc','svc_Spooler','svc_Fax','svc_PhoneSvc','svc_RetailDemo']]]]};
+/* poziom ryzyka: wszystko spoza list jest żółte */
+const RISK_OK=new Set(['usertemp','wintemp','wu','thumbs','dx','dumps','logs','gamemode','gamedvr','startupdelay','delivery','edgeboost','fileext','hidden','thispc','classicmenu','endtask','tbanim','minanimate','transparency','visualfx','menudelay','mouseaccel','telemetry','adid','tailored','activity','suggestions','startrecs','bing','tips','feedback','typing','apptrack','langlist','consumer','highlights','edgedata','copilot','recall','cortana','svc_DiagTrack','svc_dmwappushservice','svc_RetailDemo','svc_Fax','svc_RemoteRegistry','svc_MapsBroker']);
+const RISK_BAD=new Set(['svc_Spooler','svc_WbioSrvc','svc_TermService']);
+const RISKS={ok:['Bezpieczne','bez zauważalnych skutków'],warn:['Uwaga','coś może działać inaczej'],bad:['Ryzykowne','może wyłączyć potrzebną funkcję']};
+const riskOf=id=>RISK_BAD.has(id)?'bad':RISK_OK.has(id)?'ok':'warn';
+const riskTag=id=>{const r=riskOf(id);return`<span class="risk ${r}" title="${tr(RISKS[r][1])}">${tr(RISKS[r][0])}</span>`;};
+function renderLegends(){$$('.legend').forEach(l=>l.innerHTML=Object.entries(RISKS).map(([k,[n,d]])=>`<span><span class="risk ${k}">${tr(n)}</span>${tr(d)}</span>`).join(''));}
 const section=(title,items,row)=>items.length?`<div class="sec">${tr(title)} · ${items.length}</div><div class="list">${items.map(row).join('')}</div>`:'';
 function columns(cat,items,row){const known=CATS[cat].flat().flatMap(s=>s[1]);
   return CATS[cat].map((col,c)=>'<div>'+col.map(([t,ids])=>section(t,items.filter(x=>ids.includes(x.id)||(c===1&&!known.includes(x.id))),row)).join('')+'</div>').join('');}
@@ -868,7 +912,7 @@ async function scan(){const el=$('#cl-list');skeleton(el,9);loadBtn($('#cl-scan'
   finally{loadBtn($('#cl-scan'),0);busy(0);}}
 function renderClean(){const el=$('#cl-list');
   el.innerHTML=columns('clean',scanData,(x,i)=>`<label class="row" style="--i:${i};cursor:pointer"><span class="cb"><input type="checkbox" data-id="${x.id}" ${picked.has(x.id)?'checked':''}><span></span><svg viewBox="0 0 14 14"><path d="M3 7.5l2.5 2.5L11 4.5"/></svg></span>
-   <div class="row-t"><div class="row-n">${esc(tr(x.name))}</div><div class="row-d">${esc(tr(x.desc))}${x.count?` · ${nf0.format(x.count)} ${tr('plików')}`:''}</div></div><span class="sz ${x.size>100*1048576?'big':''}">${x.size?fb(x.size):tr('pusto')}</span></label>`);
+   <div class="row-t"><div class="row-n">${esc(tr(x.name))}${riskTag(x.id)}</div><div class="row-d">${esc(tr(x.desc))}${x.count?` · ${nf0.format(x.count)} ${tr('plików')}`:''}</div></div><span class="sz ${x.size>100*1048576?'big':''}">${x.size?fb(x.size):tr('pusto')}</span></label>`);
   el.querySelectorAll('input').forEach(c=>c.onchange=()=>{c.checked?picked.add(c.dataset.id):picked.delete(c.dataset.id);total();});total();}
 function total(){const t=scanData.filter(x=>picked.has(x.id)).reduce((a,x)=>a+x.size,0);num($('#cl-total'),t,fb);$('#cl-go').disabled=!t;}
 $('#cl-scan').onclick=scan;
@@ -882,13 +926,12 @@ let tweaks=null,tweaksP=null;
 const loadTweaks=()=>tweaksP||(tweaksP=api('tweaks').then(t=>tweaks=t).catch(e=>{tweaksP=null;throw e;}));
 async function tweaksPage(g){const el=$(`[data-group="${g}"]`);skeleton(el,8);busy(1);
   try{await loadTweaks();const items=tweaks.filter(t=>t.group===g);
-    el.innerHTML=columns(g,items,(t,i)=>`<div class="row" style="--i:${i}"><div class="row-t"><div class="row-n">${esc(tr(t.name))}${t.restart?`<span class="badge">${tr('po restarcie')}</span>`:''}</div><div class="row-d" title="${esc(tr(t.desc))}">${esc(tr(t.desc))}</div></div><label class="sw"><input type="checkbox" data-id="${t.id}" ${t.on?'checked':''}><span></span></label></div>`);
+    el.innerHTML=columns(g,items,(t,i)=>`<div class="row" style="--i:${i}"><div class="row-t"><div class="row-n">${esc(tr(t.name))}${riskTag(t.id)}${t.restart?`<span class="badge">${tr('po restarcie')}</span>`:''}</div><div class="row-d" title="${esc(tr(t.desc))}">${esc(tr(t.desc))}</div></div><label class="sw"><input type="checkbox" data-id="${t.id}" ${t.on?'checked':''}><span></span></label></div>`);
     el.querySelectorAll('input').forEach(c=>c.onchange=()=>toggle(c,'setTweak',x=>{const t=tweaks.find(t=>t.id===c.dataset.id);if(t)t.on=x;}));}
   catch(e){toast(e.message,1);el.innerHTML=`<div class="empty">${tr('Nie udało się wczytać')}</div>`;}finally{busy(0);}}
 async function toggle(c,cmd,after){const on=c.checked;c.disabled=true;busy(1);
   try{const r=await api(cmd,{id:c.dataset.id,on});c.checked=r;after&&after(r);toast(on?'Włączono':'Wyłączono');}
   catch(e){c.checked=!on;toast(e.message,1);}finally{c.disabled=false;busy(0);}}
-$$('[data-note]').forEach(n=>n.outerHTML=`<div class="note">${svg('info')}<span>Przed zmianami warto utworzyć punkt przywracania systemu.</span><button class="btn" data-act="restore"><span class="sp"></span>${svg('shield')}Utwórz</button></div>`);
 
 /* ── autostart ── */
 let stIcons={};
@@ -978,7 +1021,7 @@ window.addEventListener('focus',binRefresh);
 /* ── punkty przywracania ── */
 let points=null;
 async function loadPoints(){const el=$('#rp-list');if(!points)skeleton(el,5);busy(1);
-  try{points=await api('points')||[];renderPoints();renderHealth();renderDrives();renderDir();renderNet();renderRepair();qIn.placeholder=tr('Szukaj ustawień… (Ctrl+K)');renderEasy();renderUpdates();}
+  try{points=await api('points')||[];renderPoints();renderHealth();renderDrives();renderDir();renderShop();shopButton();$('#in-q').placeholder=tr('Szukaj programu…');renderNet();renderRepair();qIn.placeholder=tr('Szukaj ustawień… (Ctrl+K)');renderEasy();renderUpdates();}
   catch(e){points=null;toast(e.message,1);el.innerHTML=`<div class="empty">${tr('Nie udało się wczytać')}</div>`;}finally{busy(0);}}
 function renderPoints(){if(!points)return;
   $('#rp-list').innerHTML=points.map(p=>`<div class="row"><div class="avatar" style="border-radius:8px">${svg('history')}</div><div class="row-t"><div class="row-n">${esc(p.name)}</div><div class="row-d">${p.time?new Date(p.time).toLocaleString(lang==='pl'?'pl-PL':'en-US',{dateStyle:'medium',timeStyle:'short'}):'—'} · #${p.id}</div></div><button class="rm" data-pt="${p.id}" title="${tr('Usuń')}">${svg('trash')}</button></div>`).join('')||`<div class="empty">${tr('Brak punktów przywracania')}</div>`;}
@@ -1005,7 +1048,7 @@ function renderDrives(){$('#da-drives').innerHTML=drivesL.map(d=>`<button class=
 function renderDir(){const v=dirView;if(!v)return;$('#da-path').textContent=`${v.path} · ${fb(v.size)}`;$('#da-up').hidden=!v.parent;
   const row=max=>x=>`<div class="row${x.dir?' click':''}" ${x.dir?`data-dir="${x.id}"`:''}><div class="row-t" title="${esc(x.path)}"><div class="row-n">${svg(x.dir?'folder':'file')}${esc(x.name)}</div><div class="bar"><i style="width:${max?(100*x.size/max).toFixed(1):0}%"></i></div></div><span class="sz big">${fb(x.size)}</span><button class="rm" data-open="${x.id}" title="${tr('Pokaż w Eksploratorze')}">${svg('external')}</button></div>`;
   $('#da-out').innerHTML=`<div>${section('Zawartość folderu',v.items,row(v.items[0]&&v.items[0].size))||`<div class="empty">${tr('Brak pozycji')}</div>`}</div><div>${section('Największe pliki na dysku',v.big,row(v.big[0]&&v.big[0].size))}</div>`;}
-async function dirCall(cmd,arg){try{dirView=await api(cmd,arg);renderDir();renderNet();renderRepair();qIn.placeholder=tr('Szukaj ustawień… (Ctrl+K)');renderEasy();}catch(e){toast(e.message,1);}}
+async function dirCall(cmd,arg){try{dirView=await api(cmd,arg);renderDir();renderShop();shopButton();$('#in-q').placeholder=tr('Szukaj programu…');renderNet();renderRepair();qIn.placeholder=tr('Szukaj ustawień… (Ctrl+K)');renderEasy();}catch(e){toast(e.message,1);}}
 $('#da-drives').onclick=async e=>{const b=e.target.closest('[data-drv]');if(!b||scanning)return;scanning=true;renderDrives();busy(1);dirView=null;$('#da-up').hidden=true;$('#da-path').textContent='';
   $('#da-out').innerHTML=`<div class="empty">${tr('Skanowanie dysku… może potrwać kilka minut.')}</div>`;
   try{await dirCall('diskScan',b.dataset.drv);if(!dirView)$('#da-out').innerHTML='';}finally{scanning=false;renderDrives();busy(0);}};
@@ -1109,6 +1152,7 @@ const plain=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/
 function qItems(){const pageName=id=>tr(PAGES.find(p=>p[0]===id)[1]);
   const l=PAGES.map(([id,t])=>({n:tr(t),d:'',p:id}));
   (tweaks||[]).forEach(t=>l.push({n:tr(t.name),d:tr(t.desc),p:t.group,sel:`[data-group="${t.group}"] input[data-id="${t.id}"]`}));
+  (shop||[]).forEach(x=>l.push({n:x.name,d:'',p:'install',sel:`#in-list [data-app="${x.id}"]`}));
   RR.forEach(([id,n,d])=>l.push({n:tr(n),d:tr(d),p:'repair',sel:`[data-rr="${id}"]`}));
   [['Serwery DNS','net'],['Test ping','net'],['Reset sieci','net'],['Motyw','settings'],['Język','settings'],['Animacje','settings'],['Wyczyść DNS','perf'],['Optymalizuj dyski','perf'],['Pliki tymczasowe','clean'],['Cache shaderów','clean'],['Kosz','clean']].forEach(([n,p])=>l.push({n:tr(n),d:'',p}));
   return l.map(x=>({...x,page:pageName(x.p)}));}
@@ -1124,6 +1168,25 @@ qIn.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
 qRes.onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-h]');if(b)qOpen(hits[+b.dataset.h]);};qIn.onclick=e=>e.stopPropagation();
 document.addEventListener('click',()=>qRes.hidden=true);
 document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='k'){e.preventDefault();qIn.focus();}});
+
+/* ── pobieranie aplikacji ── */
+const SHOPCATS=[[['browsers','Przeglądarki'],['chat','Komunikatory'],['tools','Przydatne narzędzia'],['hardware','Sprzęt i testy']],[['games','Gry'],['media','Muzyka i wideo']]];
+let shop=null,shopBusy=false,shopIcons={};const shopPick=new Set(),shopRun=new Set();
+async function loadShop(){const el=$('#in-list');shop=[];skeleton(el,10);busy(1);
+  try{shop=await api('store')||[];renderShop();api('storeIcons').then(i=>{shopIcons=i||{};renderShop();}).catch(()=>{});}
+  catch(e){shop=null;el.innerHTML=`<div class="empty">${tr('Nie udało się wczytać')}</div>`;toast(e.message,1);}finally{busy(0);}}
+function renderShop(){if(!shop)return;const q=$('#in-q').value.trim().toLowerCase();
+  const row=x=>`<label class="row" style="animation:none;cursor:${x.installed?'default':'pointer'}">${x.installed?'':`<span class="cb"><input type="checkbox" data-app="${esc(x.id)}" ${shopPick.has(x.id)?'checked':''} ${shopBusy?'disabled':''}><span></span><svg viewBox="0 0 14 14"><path d="M3 7.5l2.5 2.5L11 4.5"/></svg></span>`}${shopIcons[x.id]?`<img class="appic" alt="" src="${esc(shopIcons[x.id])}">`:`<div class="avatar" style="border-radius:8px">${esc(x.name[0])}</div>`}<div class="row-t"><div class="row-n">${esc(x.name)}</div></div>${shopRun.has(x.id)?'<span class="ez-st run"></span>':x.installed?`<span class="risk ok">${tr('zainstalowane')}</span>`:''}</label>`;
+  const html=SHOPCATS.map(col=>'<div>'+col.map(([c,t])=>section(t,shop.filter(x=>x.category===c&&x.name.toLowerCase().includes(q)),row)).join('')+'</div>').join('');
+  $('#in-list').innerHTML=shop.some(x=>x.name.toLowerCase().includes(q))?html:`<div class="empty">${tr('Brak programów')}</div>`;shopButton();}
+function shopButton(){$('#in-go').disabled=shopBusy||!shopPick.size;$('#in-count').textContent=tr('Zainstaluj zaznaczone')+(shopPick.size?` (${shopPick.size})`:'');}
+$('#in-q').oninput=renderShop;
+$('#in-list').onchange=e=>{const c=e.target.closest('[data-app]');if(!c)return;c.checked?shopPick.add(c.dataset.app):shopPick.delete(c.dataset.app);shopButton();};
+$('#in-go').onclick=async()=>{const list=shop.filter(x=>shopPick.has(x.id)&&!x.installed);if(!list.length||shopBusy)return;
+  if(!await ask(tr('Zainstalować programy?'),`${list.map(x=>x.name).join(', ')}. ${tr('Potwierdzając, akceptujesz licencje tych programów.')}`,tr('Zainstaluj'),false))return;
+  shopBusy=true;loadBtn($('#in-go'),1);busy(1);let ok=0;
+  for(const x of list){shopRun.add(x.id);renderShop();try{await api('storeInstall',x.id);x.installed=true;shopPick.delete(x.id);ok++;}catch(e){toast(e.message,1);}shopRun.delete(x.id);renderShop();}
+  shopBusy=false;loadBtn($('#in-go'),0);busy(0);renderShop();if(ok){toast(`${tr('Zainstalowano')}: ${ok}`);loaded.apps=0;api('storeIcons').then(i=>{shopIcons=i||{};renderShop();}).catch(()=>{});}};
 
 /* ── akcje ── */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
@@ -1154,8 +1217,9 @@ const titles=$$('[title]').filter(e=>EN[e.title]!=null).map(e=>[e,e.title]);
 function applyLang(){document.documentElement.lang=lang;
   texts.forEach(([n,raw,k])=>n.nodeValue=raw.replace(k,tr(k)));titles.forEach(([e,t])=>e.title=tr(t));
   PAGES.forEach(([id,t])=>$(`#nav button[data-p="${id}"] span`).textContent=tr(t));
+  Object.values(GROUPS).forEach(([g,t])=>$(`#nav [data-g="${g}"] span`).textContent=tr(t));renderLegends();
   $$('#lang-seg button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));segKnob();
-  greet(info&&info.user);ramName();binText();$('#rp-name').placeholder=tr('Nazwa punktu (opcjonalnie)');renderPoints();renderHealth();renderDrives();renderDir();renderNet();renderRepair();qIn.placeholder=tr('Szukaj ustawień… (Ctrl+K)');renderEasy();renderUpdates();$('#ap-q').placeholder=tr('Szukaj programu…');}
+  greet(info&&info.user);ramName();binText();$('#rp-name').placeholder=tr('Nazwa punktu (opcjonalnie)');renderPoints();renderHealth();renderDrives();renderDir();renderShop();shopButton();$('#in-q').placeholder=tr('Szukaj programu…');renderNet();renderRepair();qIn.placeholder=tr('Szukaj ustawień… (Ctrl+K)');renderEasy();renderUpdates();$('#ap-q').placeholder=tr('Szukaj programu…');}
 function setLang(l){if(l===lang)return;lang=l;store.set('lang',l);formats();applyLang();
   // przerysuj to, co powstało w JS
   $('#drives').innerHTML='';if(lastStats)onStats(lastStats);
@@ -1165,7 +1229,7 @@ function setLang(l){if(l===lang)return;lang=l;store.set('lang',l);formats();appl
   $('#ap-q').placeholder=tr('Szukaj programu…');if(loaded.apps){renderApps();if(leftovers&&!$('#ap-left').hidden)renderLeft();}}
 $$('#lang-seg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 
-(async()=>{theme();go('home');applyLang();binRefresh();
+(async()=>{theme();(store.get('navc')||'').split(',').filter(Boolean).forEach(g=>closed.add(g));go('home');applyLang();binRefresh();
   try{info=await api('info');greet(info.user);
     set('cpu-name',info.cpu.name);set('cpu-cores',(info.cpu.cores||'?')+' / '+info.cpu.threads);set('gpu-name',info.gpu.name);ramName();
     set('s-os',info.os);set('s-build',String(info.build));set('s-pc',info.machine);
@@ -1184,6 +1248,9 @@ function Mock(cmd,a){const w=(v,ms=400)=>new Promise(r=>setTimeout(()=>r(v),ms))
   if(cmd==='setDns')return w('Zmieniono serwery DNS');
   if(cmd==='repairStatus')return w({tool:'',running:false,code:0,seconds:0,output:''},100);
   if(cmd==='repairStart')return w(true);
+  if(cmd==='store')return w(['browsers:Google Chrome','browsers:Mozilla Firefox','browsers:Zen Browser','games:Steam','games:Epic Games Launcher','chat:Discord','media:Spotify','tools:7-Zip','hardware:GPU-Z'].map((s,i)=>{const[c,n]=s.split(':');return{id:'id'+i,name:n,category:c,installed:i%4===2};}),300);
+  if(cmd==='storeIcons')return w({});
+  if(cmd==='storeInstall')return w(true,500);
   if(cmd==='diskHealth')return w([{name:'Samsung SSD 980 1TB',type:'SSD',bus:'NVMe',size:1e12,health:'Healthy',temp:41,wear:3,hours:5400,readErr:0,writeErr:0}]);
   if(cmd==='diskDrives')return w([{name:'C:\\'},{name:'D:\\'}]);
   if(cmd==='diskScan'||cmd==='diskShow'){const it=['Program Files','Users','Windows','pagefile.sys'].map((n,i)=>({id:i+2,name:n,path:'C:\\'+n,size:(5-i)*4e10,dir:i<3}));return w({id:1,path:'C:\\',size:6e11,parent:0,items:it,big:it.slice(3)});}

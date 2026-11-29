@@ -27,9 +27,9 @@ public static class Updates
         return res;
     }
 
-    static (int Code, string Out) Winget(string args, int timeout)
+    internal static (int Code, string Out) Winget(string args, int timeout)
     {
-        var psi = new ProcessStartInfo("winget", args + " --disable-interactivity --accept-source-agreements")
+        var psi = new ProcessStartInfo(Sys.Full("winget"), args + " --disable-interactivity --accept-source-agreements")
         {
             RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true,
             StandardOutputEncoding = Encoding.UTF8

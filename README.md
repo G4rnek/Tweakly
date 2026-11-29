@@ -21,6 +21,7 @@ If Windows SmartScreen appears, click **More info → Run anyway**. The app is n
 | **Privacy** | Telemetry, ads, suggestions and data collection switches |
 | **Services** | Disable services you do not need; the previous start type is remembered |
 | **Startup** | Registry entries, startup folder, logon tasks and Store apps |
+| **Install apps** | Browsers, game launchers, messengers and tools installed through `winget` |
 | **Uninstaller** | Runs the original uninstaller, then finds leftovers for you to review |
 | **Drives** | Drive health and a largest-folders analysis |
 | **Updates** | App updates through `winget` |
@@ -28,7 +29,8 @@ If Windows SmartScreen appears, click **More info → Run anyway**. The app is n
 | **Windows repair** | SFC, DISM and CHKDSK |
 | **Restore points** | Create, list and delete system restore points |
 
-Also: settings search (Ctrl+K), dark and light theme, English and Polish.
+Every cleanup category and tweak has a risk label: green (safe), yellow (caution) or red (risky).
+Also: collapsible menu groups, settings search (Ctrl+K), dark and light theme, English and Polish.
 
 ## Requirements
 
@@ -36,7 +38,7 @@ Also: settings search (Ctrl+K), dark and light theme, English and Polish.
 - Administrator rights
 - [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) (built into Windows 11)
 - Optional: [PawnIO](https://pawnio.eu/) driver for CPU temperature (the app can install it for you)
-- Optional: `winget` for the Updates tab
+- Optional: `winget` for the Install apps and Updates tabs
 
 Some readings and tweaks depend on your hardware and Windows edition.
 
@@ -70,7 +72,8 @@ Optymalizator Windows: podgląd podzespołów na żywo, czyszczenie, ustawienia,
 
 - **Łatwa optymalizacja** – jeden przycisk z ostrożnymi krokami i cofaniem ustawień
 - **Czyszczenie, Wydajność, Prywatność, Usługi, Autostart**
-- **Odinstalowywanie** z szukaniem pozostałości
+- **Pobieranie aplikacji** przez winget i **Odinstalowywanie** z szukaniem pozostałości
+- Kolory ryzyka przy ustawieniach: zielony, żółty i czerwony
 - **Dyski, Aktualizacje, Narzędzia sieciowe, Naprawa Windows, Punkty przywracania**
 - Wyszukiwarka ustawień (Ctrl+K), motyw ciemny i jasny, polski i angielski
 

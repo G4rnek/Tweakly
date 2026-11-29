@@ -123,7 +123,7 @@ ConvertTo-Json -Compress @(Get-PhysicalDisk | ForEach-Object { $r = $null; try {
             path = nodes[id - 1].Path;
         }
         // zawsze tylko zaznaczamy w Eksploratorze – nic nie uruchamiamy
-        Process.Start("explorer.exe", $"/select,\"{path}\"");
+        Process.Start(Sys.Full("explorer.exe"), $"/select,\"{path}\"");
         return true;
     }
 }

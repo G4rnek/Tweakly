@@ -132,6 +132,16 @@ public static class Uninstaller
         return null;
     }
 
+    /// <summary>Czy na liście programów jest pozycja o tej nazwie (winget nie rozpoznaje wszystkich instalacji).</summary>
+    public static Func<string, bool> Matcher()
+    {
+        List();
+        List<App> list;
+        lock (Gate) list = apps.Values.ToList();
+        var names = list.Select(a => AppKey(a.Name)).ToHashSet();
+        return name => names.Contains(AppKey(name));
+    }
+
     static string? IconOf(App a)
     {
             var icon = a.Hive == "APPX" ? AppIcons.FromPackage(a.Location) : AppIcons.FromFile(a.Icon);
@@ -215,7 +225,9 @@ public static class Uninstaller
 
             try
             {
-                using var p = Process.Start(new ProcessStartInfo(file, args) { UseShellExecute = true });
+                file = Sys.Full(file);
+                if (!File.Exists(file)) throw new FileNotFoundException(file);
+                using var p = Process.Start(new ProcessStartInfo(file, args) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(file) });
                 p?.WaitForExit(30 * 60 * 1000);
             }
             catch (Exception ex) { throw new InvalidOperationException("Nie udało się odinstalować: " + ex.Message); }

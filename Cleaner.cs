@@ -46,7 +46,6 @@ public static class Cleaner
             [(Path.Combine(Local, "CrashDumps"), "*"), (Path.Combine(Win, "Minidump"), "*"),
              (Path.Combine(PData, @"Microsoft\Windows\WER\ReportArchive"), "*"), (Path.Combine(PData, @"Microsoft\Windows\WER\ReportQueue"), "*")]),
         new("logs", "Logi systemowe", "Stare dzienniki CBS i DISM", () => [(Path.Combine(Win, @"Logs\CBS"), "*.log"), (Path.Combine(Win, @"Logs\DISM"), "*.log")]),
-        new("prefetch", "Prefetch", "Dane przyspieszające start programów — Windows odtworzy je", () => [(Path.Combine(Win, "Prefetch"), "*.pf")], false),
         new("chrome", "Google Chrome — cache", "Pamięć podręczna stron (bez haseł i historii)", () => BrowserCache(@"Google\Chrome\User Data")),
         new("edge", "Microsoft Edge — cache", "Pamięć podręczna stron (bez haseł i historii)", () => BrowserCache(@"Microsoft\Edge\User Data")),
         new("recycle", "Kosz", "Pliki przeniesione do Kosza — usunięte na stałe", () => [], false),
@@ -81,7 +80,7 @@ public static class Cleaner
 
     public static bool OpenBin()
     {
-        System.Diagnostics.Process.Start("explorer.exe", "shell:RecycleBinFolder");
+        System.Diagnostics.Process.Start(Sys.Full("explorer.exe"), "shell:RecycleBinFolder");
         return true;
     }
 

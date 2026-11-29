@@ -10,7 +10,7 @@
     <ApplicationIcon>Tweakly.ico</ApplicationIcon>
     <AssemblyName>Tweakly</AssemblyName>
     <RootNamespace>Tweakly</RootNamespace>
-    <Version>3.0.1</Version>
+    <Version>3.3.1</Version>
     <!-- jeden plik .exe działający bez instalowania .NET -->
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
@@ -37,7 +37,10 @@
     <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="9.0.0" />
     <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6" />
     <EmbeddedResource Include="ui\index.html" LogicalName="index.html" />
+    <EmbeddedResource Include="ui\fonts\fonts.css" LogicalName="fonts.css" />
+    <EmbeddedResource Include="ui\fonts\*.woff2" LogicalName="%(Filename)%(Extension)" />
     <EmbeddedResource Include="Tweakly.ico" LogicalName="Tweakly.ico" />
+    <EmbeddedResource Include="ui\appicons\*.*" LogicalName="appicon/%(Filename)%(Extension)" WithCulture="false" />
   </ItemGroup>
 
 </Project>

@@ -7,6 +7,9 @@ using System.Windows.Threading;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.Wpf;
 
+// funkcje Windows ładujemy wyłącznie z System32, nigdy z folderu aplikacji
+[assembly: System.Runtime.InteropServices.DefaultDllImportSearchPaths(System.Runtime.InteropServices.DllImportSearchPath.System32)]
+
 namespace Tweakly;
 
 public static class Program
@@ -92,6 +95,20 @@ public sealed class MainWindow : Window
         catch { return false; }
     }
 
+    /// <summary>Czcionki wbudowane w exe, wstawiane do strony jako data URI (nic nie pobieramy z sieci).</summary>
+    static string Fonts()
+    {
+        var asm = typeof(MainWindow).Assembly;
+        using var css = new StreamReader(asm.GetManifestResourceStream("fonts.css")!);
+        return System.Text.RegularExpressions.Regex.Replace(css.ReadToEnd(), @"FONT:([\w.\-]+)", m =>
+        {
+            using var s = asm.GetManifestResourceStream(m.Groups[1].Value)!;
+            using var ms = new MemoryStream();
+            s.CopyTo(ms);
+            return "data:font/woff2;base64," + Convert.ToBase64String(ms.ToArray());
+        });
+    }
+
     async Task InitAsync()
     {
         try
@@ -130,7 +147,7 @@ public sealed class MainWindow : Window
 
             using var st = typeof(MainWindow).Assembly.GetManifestResourceStream("index.html")!;
             using var r = new StreamReader(st);
-            web.NavigateToString(r.ReadToEnd().Replace("/*SETTINGS*/null", Prefs.Json()));
+            web.NavigateToString(r.ReadToEnd().Replace("/*FONTS*/", Fonts()).Replace("/*SETTINGS*/null", Prefs.Json()));
         }
         catch (Exception ex)
         {
@@ -240,6 +257,9 @@ public static class Api
         "diskScan" => Disks.Scan(a.GetString()!),
         "diskShow" => Disks.Show(a.GetInt32()),
         "diskOpen" => Disks.Open(a.GetInt32()),
+        "store" => AppStore.List(),
+        "storeIcons" => AppStore.Icons(),
+        "storeInstall" => AppStore.Install(a.GetString()!),
         "updates" => Updates.List(),
         "updateIcons" => Updates.Icons(),
         "update" => Updates.Upgrade(a.GetString()!),

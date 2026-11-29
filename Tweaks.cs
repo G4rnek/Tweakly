@@ -5,11 +5,44 @@ namespace Tweakly;
 
 static class Sys
 {
+    static readonly string Windows = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+
+    /// <summary>
+    /// Pełna ścieżka narzędzia systemowego. Sama nazwa byłaby szukana najpierw w folderze aplikacji,
+    /// więc podłożony tam plik uruchomiłby się z prawami administratora.
+    /// </summary>
+    public static string Full(string file)
+    {
+        if (Path.IsPathFullyQualified(file)) return file;
+        if (!Path.HasExtension(file)) file += ".exe";
+        var system = Environment.SystemDirectory;
+        switch (file.ToLowerInvariant())
+        {
+            case "powershell.exe": return Path.Combine(system, "WindowsPowerShell", "v1.0", file);
+            case "explorer.exe": return Path.Combine(Windows, file);
+            case "winget.exe":
+                return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Microsoft", "WindowsApps", file);
+        }
+        var inSystem = Path.GetFullPath(Path.Combine(system, file));
+        return File.Exists(inSystem) ? inSystem : Path.GetFullPath(Path.Combine(Windows, file));
+    }
+
+    /// <summary>Ustawienia wspólne dla uruchamianych narzędzi.</summary>
+    public static ProcessStartInfo Harden(ProcessStartInfo psi)
+    {
+        psi.WorkingDirectory = Environment.SystemDirectory;
+        // PowerShell nie może doładowywać modułów z folderów zapisywalnych bez praw administratora
+        if (psi.FileName.EndsWith("powershell.exe", StringComparison.OrdinalIgnoreCase))
+            psi.Environment["PSModulePath"] = Path.Combine(Environment.SystemDirectory, "WindowsPowerShell", "v1.0", "Modules") + ";" +
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "WindowsPowerShell", "Modules");
+        return psi;
+    }
+
     public static (int Code, string Out) Run(string file, string args, int timeoutMs = 120_000)
     {
-        var psi = new ProcessStartInfo(file, args)
+        var psi = new ProcessStartInfo(Full(file), args)
         { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };
-        using var p = Process.Start(psi)!;
+        using var p = Process.Start(Harden(psi))!;
         var outTask = p.StandardOutput.ReadToEndAsync();
         var errTask = p.StandardError.ReadToEndAsync();
         if (!p.WaitForExit(timeoutMs)) { try { p.Kill(true); } catch { } return (-1, "Przekroczono czas"); }
@@ -273,13 +306,21 @@ public static class Tweaks
         return l;
     }
 
+    // wycofane pozycje: nie proponujemy ich, ale jeśli są włączone, zostają widoczne, żeby dało się je cofnąć
+    static readonly HashSet<string> Retired =
+    [
+        "netthrottle", "powerthrottle", "svc_AssignedAccessManagerSvc", "svc_WalletService", "svc_wisvc",
+        "svc_diagnosticshub.standardcollector.service"
+    ];
+
     static bool SafeGet(Tweak t) { try { return t.Get(); } catch { return false; } }
 
     public static object List()
     {
         var states = new bool[All.Count];
         Parallel.For(0, All.Count, i => states[i] = SafeGet(All[i]));
-        return All.Select((t, i) => new { id = t.Id, group = t.Group, name = t.Name, desc = t.Desc, restart = t.Restart, on = states[i] }).ToArray();
+        return All.Select((t, i) => new { id = t.Id, group = t.Group, name = t.Name, desc = t.Desc, restart = t.Restart, on = states[i] })
+            .Where(t => t.on || !Retired.Contains(t.id)).ToArray();
     }
 
     public static bool Set(string id, bool on)
@@ -314,7 +355,7 @@ public static class Actions
                 throw new InvalidOperationException($"Nie udało się zainstalować automatycznie. Otwarto pawnio.eu: kod {code}");
             }
             case "rstrui":
-                Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "rstrui.exe")) { UseShellExecute = true });
+                Process.Start(new ProcessStartInfo(Sys.Full("rstrui.exe")) { UseShellExecute = true });
                 return "";
             case "dns":
                 Sys.Run("ipconfig", "/flushdns");
@@ -327,7 +368,7 @@ public static class Actions
             }
             case "explorer":
                 Sys.Run("taskkill", "/f /im explorer.exe");
-                Process.Start(new ProcessStartInfo("explorer.exe") { UseShellExecute = true });
+                Process.Start(new ProcessStartInfo(Sys.Full("explorer.exe")) { UseShellExecute = true });
                 return "Eksplorator uruchomiony ponownie";
             default:
                 throw new InvalidOperationException("Nieznana akcja");
