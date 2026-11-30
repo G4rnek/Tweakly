@@ -258,6 +258,9 @@ public static class Api
     {
         "info" => new { user = Environment.UserName },
         "checkUpdate" => SelfUpdate.Check(),
+        "health" => Health.Check(),
+        "speedStart" => SpeedTest.Start(),
+        "speedStatus" => SpeedTest.Status(),
         "openAuthor" => Web.OpenAuthor(),
         "selfInstall" => SelfUpdate.Install(),
         "selfProgress" => SelfUpdate.Progress(),

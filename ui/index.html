@@ -238,6 +238,53 @@ body{padding-top:36px}
 @media (max-width:900px){.rr-grid{grid-template-columns:1fr}}
 .avatar.au{background:var(--accent);color:#fff;font-weight:700}
 .row-d.au-d{white-space:normal}
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.home-grid>.card{margin:0}
+.home-grid .help-steps{grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.home-grid .help-top{flex-direction:column;align-items:stretch;gap:12px;text-align:center}.home-grid .help-top .btn{width:100%;justify-content:center}
+.home-grid>.card{padding:16px}
+.home-grid .hstep{padding:9px 10px;gap:8px}.home-grid .hstep b{font-size:13px}
+.home-grid .hstep span:not(.ez-st){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px}
+.home-grid .health{gap:10px}.home-grid .ring{width:88px;height:88px}.home-grid .ring b{font-size:28px}
+.home-grid .hl-list{gap:6px;flex:1 1 0;min-height:96px;overflow-y:auto}.home-grid .hl-item{padding:6px 8px 6px 12px}.home-grid .hl-item .btn{height:26px;font-size:12px}
+#p-home.page{padding-top:14px;padding-bottom:14px}
+#p-home .greet{margin:0}#p-home h1{font-size:28px}#p-home .lead{margin:2px 0 12px;font-size:13.5px}
+#p-home .sec{margin:12px 2px 6px}
+#p-home .tcard{padding:10px 14px}#p-home .tcard b{font-size:24px;margin:2px 0 4px}#p-home .tcard small{margin-top:4px}
+.health{padding:20px;display:flex;flex-direction:column;gap:14px}
+.hl-top{display:flex;align-items:center;gap:18px}.hl-top h3{font:500 21px var(--serif)}.hl-top p{color:var(--rc,var(--muted));font-size:14px;font-weight:600;margin-top:3px}
+.ring{position:relative;width:108px;height:108px;flex:none;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke-width:10}
+.ring circle{stroke:var(--card2)}.ring circle.val{stroke:var(--rc,var(--card2));stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset 1s var(--ease),stroke .3s}
+.ring b{font:500 34px var(--serif)}
+.hl-list{display:flex;flex-direction:column;gap:8px;flex:1}
+.hl-item{display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:13px}
+.hl-item i{width:8px;height:8px;border-radius:50%;background:var(--warn);flex:none}.hl-item.bad i{background:var(--err)}.hl-item.ok i{background:var(--ok)}
+.hl-item span{flex:1;min-width:0}.hl-item em{font-style:normal;color:var(--faint);font-size:12px}
+.hl-foot .btn{color:var(--text);white-space:nowrap}.hl-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--faint)}
+.speed{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.gauge{position:relative;width:220px;max-width:100%}.gauge svg{display:block;width:100%;fill:none;stroke-width:13;stroke-linecap:round}
+.gauge path{stroke:var(--card2)}.gauge path.val{stroke:var(--accent);stroke-dasharray:263.9;stroke-dashoffset:263.9;transition:stroke-dashoffset .35s linear}
+.gauge path.val.up{stroke:#e0b02f}
+.g-num{position:absolute;left:0;right:0;bottom:2px}.g-num b{display:block;font:500 40px/1 var(--serif);font-variant-numeric:tabular-nums}.g-num span{font-size:12px;color:var(--muted)}
+.sp-res{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.sp-res span{display:block;font-size:11.5px;color:var(--muted)}.sp-res b{font:500 19px var(--serif);font-variant-numeric:tabular-nums}
+.btn.gbtn{border-radius:20px;padding-left:22px;padding-right:22px}.gbtn em{font-style:normal}
+.speed small{font-size:11px;color:var(--faint)}
+.card.conn{display:flex;flex-direction:column;gap:10px}.card.conn #nt-info{flex:1}.card.conn .btn{align-self:flex-start}
+@media (max-width:900px){.home-grid{grid-template-columns:1fr}}
+#nt-ping{height:84px;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-content:start}
+#nt-ping .empty{grid-column:1/-1;padding:24px 0}
+#nt-ping .kvl{min-width:0}#nt-ping .kvl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gauge path.val{transition:stroke-dashoffset .7s var(--ease),stroke .3s!important}
+.sp-res .bar{height:5px;margin:6px 10px 0}.sp-res .bar i.up{background:#e0b02f}
+/* pulpit pojawia się razem, kafelek po kafelku */
+#p-home.show .card.help,#p-home.show .health,#p-home.show .sec,#p-home.show .tcard{animation:rise .5s var(--ease) both}
+#p-home.show .health{animation-delay:.08s}#p-home.show .sec{animation-delay:.14s}#p-home.show .tcard{animation-delay:.18s}
+#p-home.show .tcard:nth-child(2){animation-delay:.24s}#p-home.show .tcard:nth-child(3){animation-delay:.3s}
+.tcard.wait b .shim{width:72px;height:24px}.tcard.wait small .shim{width:48px;height:9px}
+.ring.wait svg{animation:spin 1.1s linear infinite}.ring.wait circle.val{stroke:var(--accent);stroke-dashoffset:245}
+@keyframes spin{from{transform:rotate(-90deg)}to{transform:rotate(270deg)}}
+.hl-item .shim{flex:none;width:60%;height:10px;margin:8px 0}
 .wbtns{display:flex;gap:2px;app-region:no-drag;-webkit-app-region:no-drag}
 .wbtns button{width:42px;height:28px;border-radius:7px;display:grid;place-items:center;transition:filter .15s,transform .12s}
 .wbtns button:active{transform:scale(.9)}
@@ -357,7 +404,6 @@ nav button,nav .pill{height:28px}nav button{font-size:14px}nav button.ngrp{heigh
 .dnsgrid button{text-align:left;padding:10px 13px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);transition:border-color .15s,background .15s;min-width:0}
 .dnsgrid button:hover{border-color:var(--line2);background:var(--hover)}.dnsgrid button.on{border-color:var(--accent);background:var(--accent-soft)}.dnsgrid button:disabled{opacity:.5}
 .dnsgrid b{display:block;font-weight:600;font-size:13.5px}.dnsgrid span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card.fix{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}.card.fix b{font-weight:600}.card.fix span{font-size:12.5px;color:var(--muted)}.card.fix .btn{margin-top:4px}
 #rr-out{height:220px}
 nav{margin-top:8px}
 </style>
@@ -387,10 +433,20 @@ nav{margin-top:8px}
   <section class="page" id="p-home">
     <div class="greet"><span class="spark" data-spark></span><h1 id="hello">Dzień dobry</h1></div>
     <p class="lead">Oto stan Twojego komputera w tej chwili.</p>
+    <div class="home-grid">
     <div class="card help">
       <div class="help-top"><div><h3>Szybka pomoc</h3><p>Sprząta i odświeża komputer. Nie zmienia ustawień ani wyglądu.</p></div>
         <button class="btn pri big" id="hp-go"><span class="sp"></span><svg class="ic" viewBox="0 0 24 24" data-i="wand"></svg>Pomóż mojemu komputerowi</button></div>
       <div class="help-steps" id="hp-list"></div>
+    </div>
+    <div class="card health">
+      <div class="hl-top">
+        <div class="ring" id="hl-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="val" id="hl-arc" cx="60" cy="60" r="52"/></svg><b id="hl-score">—</b></div>
+        <div><h3>Zdrowie komputera</h3><p id="hl-word">Sprawdzanie…</p></div>
+      </div>
+      <div class="hl-list" id="hl-list"></div>
+      <div class="hl-foot"><span>Prosta ocena Tweakly z kilku sprawdzeń</span><button class="btn" id="hl-go"><span class="sp"></span>Sprawdź ponownie</button></div>
+    </div>
     </div>
     <div class="sec">Temperatury</div>
     <div id="temps" class="tgrid"></div>
@@ -515,7 +571,13 @@ nav{margin-top:8px}
     <h2>Narzędzia sieciowe</h2>
     <p class="lead">Test połączenia i ustawienia DNS.</p>
     <div class="quad">
-      <div class="panel"><div class="sec">Połączenie</div><div class="card" id="nt-info"></div></div>
+      <div class="panel"><div class="sec">Prędkość internetu</div><div class="card speed">
+        <div class="gauge"><svg viewBox="0 0 200 118"><path d="M16 104a84 84 0 0 1 168 0"/><path class="val" id="sp-arc" d="M16 104a84 84 0 0 1 168 0"/></svg><div class="g-num"><b id="sp-now">0</b><span id="sp-unit">Mb/s</span></div></div>
+        <div class="sp-res"><div><span>↓ Pobieranie</span><b id="sp-down">—</b><div class="bar"><i id="sp-dbar"></i></div></div><div><span>↑ Wysyłanie</span><b id="sp-up">—</b><div class="bar"><i class="up" id="sp-ubar"></i></div></div><div><span>Ping</span><b id="sp-ping">—</b><div class="bar"><i id="sp-pbar"></i></div></div></div>
+        <button class="btn pri gbtn" id="sp-go"><span class="sp"></span><em id="sp-label">Sprawdź prędkość</em></button>
+        <small>Serwery Cloudflare zobaczą Twój adres IP. Test zużywa do 400 MB danych.</small>
+      </div></div>
+      <div class="panel"><div class="sec">Połączenie</div><div class="card conn"><div id="nt-info"></div><button class="btn" id="nt-reset" title="Czyści Winsock i TCP/IP. Wymaga restartu.">Reset sieci</button></div></div>
       <div class="panel"><div class="sec">Test ping</div><div class="card"><div class="newpt"><input class="search" id="nt-host" maxlength="200" autocomplete="off" placeholder="1.1.1.1"><button class="btn" id="nt-one"><span class="sp"></span>Sprawdź</button><button class="btn pri" id="nt-all"><span class="sp"></span>Test serwerów</button></div><div id="nt-ping"></div></div></div>
       <div class="panel"><div class="sec">Serwery DNS</div><div class="card"><div class="dnsgrid" id="nt-dns">
         <button data-dns="auto"><b>Automatycznie</b><span>Ustawienia routera</span></button>
@@ -523,7 +585,6 @@ nav{margin-top:8px}
         <button data-dns="google"><b>Google</b><span>8.8.8.8 · 8.8.4.4</span></button>
         <button data-dns="quad9"><b>Quad9</b><span>9.9.9.9 · 149.112.112.112</span></button>
       </div></div></div>
-      <div class="panel"><div class="sec">Naprawa połączenia</div><div class="card fix"><div class="ico" data-ico="tool"></div><b>Reset sieci</b><span>Czyści Winsock i TCP/IP. Wymaga restartu.</span><button class="btn" id="nt-reset">Resetuj</button></div></div>
     </div>
   </section>
 
@@ -552,7 +613,7 @@ nav{margin-top:8px}
         <label class="sw"><input type="checkbox" id="anim-sw" checked><span></span></label></div>
     </div>
     <div class="sec">O aplikacji</div>
-    <div class="list"><div class="row"><div class="row-t"><div class="row-n">Tweakly 4.5.0</div><div class="row-d">Lekki optymalizator Windows · .NET 9 + WebView2</div></div></div>
+    <div class="list"><div class="row"><div class="row-t"><div class="row-n">Tweakly 4.6.0</div><div class="row-d">Lekki optymalizator Windows · .NET 9 + WebView2</div></div></div>
       <div class="row"><div class="row-t"><div class="row-n">Aktualizacja aplikacji</div><div class="row-d" id="su-info"></div></div>
         <div class="row-btns"><button class="btn pri" id="su-get" hidden>Aktualizuj</button><button class="btn" id="su-check"><span class="sp"></span>Sprawdź aktualizacje</button></div></div></div>
     <div class="sec">Autor</div>
@@ -652,7 +713,7 @@ const EN={
  'Wygląd i bezpieczeństwo aplikacji.':'Appearance and safety.','Język':'Language','Język aplikacji':'App language','Motyw':'Theme','Wygląd aplikacji':'App appearance',
  'Systemowy':'System','Ciemny':'Dark','Jasny':'Light','Animacje':'Animations','Wyłącz, aby zużywać jeszcze mniej zasobów':'Turn off to use even fewer resources',
  'Utwórz':'Create',
- 'O aplikacji':'About','Aplikacje':'Apps','Składniki':'Components','Usuń stare składniki Windows (DISM)':'Remove old Windows components (DISM)','Zwalnia miejsce po starych aktualizacjach':'Frees space left by old updates','Autor':'Author','Cześć! Tworzę Tweakly, żeby dbanie o Windows było proste, ładne i bez zbędnych dodatków.':'Hi! I make Tweakly so that taking care of Windows is simple, good-looking and free of clutter.','Podziękowania':'Credits','Pomysł i wykonanie':'Idea and development','G4rnek · pomoc w programowaniu: Claude (AI od Anthropic)':'G4rnek · coding help: Claude (AI by Anthropic)','Inspiracja':'Inspiration','Biblioteki i czcionki':'Libraries and fonts','Nie znaleziono zbędnych programów':'No unnecessary apps found','Zalecane':'Recommended','Zalecane do usunięcia':'Recommended to remove','Aktualizacja aplikacji':'App update','Sprawdź aktualizacje':'Check for updates','Masz najnowszą wersję':'You have the latest version','Nowa wersja':'New version','Aktualizowanie…':'Updating…','Uruchamianie…':'Restarting…','Aktualizacja już trwa':'An update is already running','Poczekaj, aż skończy się bieżące zadanie':'Wait for the current task to finish','Wydanie nie ma pliku, który można bezpiecznie zainstalować':'The release has no file that can be installed safely','Nie udało się zaktualizować aplikacji':'Could not update the app','Pobrany plik jest uszkodzony':'The downloaded file is damaged','Nie udało się sprawdzić aktualizacji':'Could not check for updates','Sprawdzanie…':'Checking…','Sprawdza, czy jest nowsza wersja Tweakly':'Checks whether a newer Tweakly version exists','Lekki optymalizator Windows · .NET 9 + WebView2':'Lightweight Windows optimizer · .NET 9 + WebView2',
+ 'O aplikacji':'About','Dysk':'Drive','Zdrowie komputera':'PC health','Prosta ocena Tweakly z kilku sprawdzeń':'A simple Tweakly score based on a few checks','Nie udało się sprawdzić':'Could not check','wolne':'free','zużycie':'wear','Mało miejsca na dysku Windows':'Low space on the Windows drive','Dysk wymaga uwagi':'A drive needs attention','Dużo programów w autostarcie':'Many startup programs','Dużo plików tymczasowych':'Many temporary files','Brak punktu przywracania':'No restore point','Windows czeka na restart':'Windows is waiting for a restart','Wysokie temperatury':'High temperatures','Dobrze':'Good','Można poprawić':'Could be better','Wymaga uwagi':'Needs attention','Nie znaleziono problemów':'No problems found','Prędkość internetu':'Internet speed','↓ Pobieranie':'↓ Download','↑ Wysyłanie':'↑ Upload','Sprawdź prędkość':'Run speed test','Serwery Cloudflare zobaczą Twój adres IP. Test zużywa do 400 MB danych.':'Cloudflare servers will see your IP address. The test uses up to 400 MB of data.','Trwa test…':'Testing…','wysyłanie':'upload','pobieranie':'download','Test się nie udał. Sprawdź połączenie i spróbuj za chwilę.':'The test failed. Check your connection and try again shortly.','Aplikacje':'Apps','Składniki':'Components','Usuń stare składniki Windows (DISM)':'Remove old Windows components (DISM)','Zwalnia miejsce po starych aktualizacjach':'Frees space left by old updates','Autor':'Author','Cześć! Tworzę Tweakly, żeby dbanie o Windows było proste, ładne i bez zbędnych dodatków.':'Hi! I make Tweakly so that taking care of Windows is simple, good-looking and free of clutter.','Podziękowania':'Credits','Pomysł i wykonanie':'Idea and development','G4rnek · pomoc w programowaniu: Claude (AI od Anthropic)':'G4rnek · coding help: Claude (AI by Anthropic)','Inspiracja':'Inspiration','Biblioteki i czcionki':'Libraries and fonts','Nie znaleziono zbędnych programów':'No unnecessary apps found','Zalecane':'Recommended','Zalecane do usunięcia':'Recommended to remove','Aktualizacja aplikacji':'App update','Sprawdź aktualizacje':'Check for updates','Masz najnowszą wersję':'You have the latest version','Nowa wersja':'New version','Aktualizowanie…':'Updating…','Uruchamianie…':'Restarting…','Aktualizacja już trwa':'An update is already running','Poczekaj, aż skończy się bieżące zadanie':'Wait for the current task to finish','Wydanie nie ma pliku, który można bezpiecznie zainstalować':'The release has no file that can be installed safely','Nie udało się zaktualizować aplikacji':'Could not update the app','Pobrany plik jest uszkodzony':'The downloaded file is damaged','Nie udało się sprawdzić aktualizacji':'Could not check for updates','Sprawdzanie…':'Checking…','Sprawdza, czy jest nowsza wersja Tweakly':'Checks whether a newer Tweakly version exists','Lekki optymalizator Windows · .NET 9 + WebView2':'Lightweight Windows optimizer · .NET 9 + WebView2',
  'po restarcie':'after restart','Brak pozycji':'Nothing here','Nie udało się wczytać':'Could not load','Włączono':'Turned on','Wyłączono':'Turned off',
  'Brak programów w autostarcie':'No startup apps','Bieżący użytkownik':'Current user','Wszyscy użytkownicy':'All users','Wszyscy (32-bit)':'All users (32-bit)',
  'Optymalizacja dysków może potrwać kilka minut…':'Optimizing drives may take a few minutes…',
@@ -781,13 +842,17 @@ let info=null,cur='home',lastStats=null;
 const tCol=t=>t==null?'var(--faint)':t<60?'var(--ok)':t<80?'var(--warn)':'var(--err)';
 function onStats(s){
   lastStats=s;
-  if(cur==='home'&&!document.hidden)temps(s.temps);}
+  if(cur==='home'&&!document.hidden){temps(s.temps);if(hl&&!hlBusy)renderHealthScore();}}
 function temps(T){const box=$('#temps');
-  if(!T){if(!box.children.length)box.innerHTML=`<div class="tcard"><span class="tn">${tr('Odczytywanie czujników…')}</span><b>—</b></div>`;return;}
+  const card=(name,icon,wait)=>`<div class="tcard${wait?' wait':''}"><div class="th">${svg(icon)}<span class="tn" title="${esc(name)}">${esc(name)}</span></div><b>${wait?'<span class="shim"></span>':''}</b><div class="bar"><i></i></div><small>${wait?'<span class="shim"></span>':''}</small></div>`;
+  if(!T){if(!box.children.length)box.innerHTML=card(tr('Procesor'),'cpu',1)+card(tr('Karta graficzna'),'gpu',1)+card(tr('Dysk'),'disk',1);return;}
   const rows=[[tr('Procesor'),T.cpu,95,'cpu'],[tr('Karta graficzna'),T.gpu,90,'gpu']];
   if(T.disk)rows.push([T.disk.name,T.disk.temp,75,'disk']);
   const key=rows.map(r=>r[0]).join('|');
-  if(box.dataset.k!==key){box.dataset.k=key;box.innerHTML=rows.map(r=>`<div class="tcard"><div class="th">${svg(r[3])}<span class="tn" title="${esc(r[0])}">${esc(r[0])}</span></div><b></b><div class="bar"><i></i></div><small></small></div>`).join('');}
+  if(box.dataset.k!==key){box.dataset.k=key;
+    // te same kafelki zostają na miejscu, więc nic nie pojawia się drugi raz
+    if(box.children.length!==rows.length)box.innerHTML=rows.map(r=>card(r[0],r[3])).join('');
+    else rows.forEach((r,i)=>{const el=box.children[i];el.classList.remove('wait');el.querySelector('b').textContent='';const n=el.querySelector('.tn');n.textContent=n.title=r[0];});}
   rows.forEach(([n,t,max],i)=>{const el=box.children[i],v=el.querySelector('b'),bar=el.querySelector('i');
     if(t==null){v.textContent='—';}else num(v,t,x=>Math.round(x)+'°C');v.style.color=tCol(t);bar.style.background=tCol(t);bar.style.width=t==null?'0':Math.min(100,100*t/max).toFixed(0)+'%';
     el.querySelector('small').textContent=t==null?tr('brak danych'):tr(t<60?'chłodno':t<80?'ciepło':'gorąco');});
@@ -1196,6 +1261,51 @@ const aSw=$('#anim-sw');anim=store.get('anim')!=='0';aSw.checked=anim;
 function applyAnim(){let s=$('#noanim');if(!anim&&!s){s=document.createElement('style');s.id='noanim';s.textContent='*,*::before,*::after{animation:none!important;transition:none!important}';document.head.appendChild(s);}if(anim&&s)s.remove();}
 aSw.onchange=()=>{anim=aSw.checked;store.set('anim',anim?'1':'0');applyAnim();};applyAnim();
 
+/* ── zdrowie komputera ── */
+let hl=null,hlBusy=false,hlKey='';
+const HL={space:['Mało miejsca na dysku Windows',v=>`${v}% ${tr('wolne')}`,'clean'],disk:['Dysk wymaga uwagi',v=>`${tr('zużycie')} ${v}%`,'disks'],
+  startup:['Dużo programów w autostarcie',v=>String(v),'startup'],junk:['Dużo plików tymczasowych',v=>fb(v),'clean'],points:['Brak punktu przywracania',()=>'','restore'],
+  restart:['Windows czeka na restart',()=>'',''],temp:['Wysokie temperatury',v=>Math.round(v)+'°C','']};
+function renderHealthScore(){const list=$('#hl-list'),b=$('#hl-go');b.disabled=hlBusy;b.classList.toggle('load',hlBusy);
+  $('#hl-ring').classList.toggle('wait',hlBusy&&!hl);
+  if(!hl){$('#hl-word').textContent=tr(hlBusy?'Sprawdzanie…':'Nie udało się sprawdzić');
+    list.innerHTML=hlBusy?'<div class="hl-item"><span class="shim"></span></div>'.repeat(2):'';return;}
+  const T=lastStats&&lastStats.temps,hot=T?Math.max(T.cpu||0,T.gpu||0):0;
+  const items=[...hl.items,...(hot>=85?[{id:'temp',penalty:15,value:hot}]:[])].filter(x=>HL[x.id]);
+  const score=Math.max(0,100-items.reduce((s,x)=>s+x.penalty,0)),key=lang+score+items.map(x=>x.id+x.value).join();
+  if(key===hlKey)return;hlKey=key;
+  $('.health').style.setProperty('--rc',score>=80?'var(--ok)':score>=50?'var(--warn)':'var(--err)');
+  num($('#hl-score'),score,x=>String(Math.round(x)));$('#hl-arc').style.strokeDashoffset=326.73*(1-score/100);
+  $('#hl-word').textContent=tr(score>=80?'Dobrze':score>=50?'Można poprawić':'Wymaga uwagi');
+  list.innerHTML=items.map(x=>{const[n,f,page]=HL[x.id],v=f(x.value);return`<div class="hl-item ${x.penalty>=15?'bad':''}"><i></i><span>${tr(n)}${v?` <em>· ${esc(v)}</em>`:''}</span>${page?`<button class="btn" data-hl="${page}">${tr('Otwórz')}</button>`:''}</div>`;}).join('')
+    ||`<div class="hl-item ok"><i></i><span>${tr('Nie znaleziono problemów')}</span></div>`;}
+async function checkHealth(){if(hlBusy)return;hlBusy=true;hlKey='';renderHealthScore();
+  try{hl=await api('health');}catch(e){toast(e.message,1);}hlBusy=false;hlKey='';renderHealthScore();}
+$('#hl-go').onclick=checkHealth;
+$('#hl-list').onclick=e=>{const b=e.target.closest('[data-hl]');if(b)go(b.dataset.hl);};
+
+/* ── test prędkości ── */
+let spd=null,spdBusy=false;
+/* skala logarytmiczna: 1000 Mb/s to pełna skala */
+const spdPart=v=>Math.min(1,Math.log10(1+(v||0))/3);
+const spdFmt=v=>v>=100?nf0.format(v):nf1.format(v);
+function spdShow(id,v,fmt){const el=$(id);if(v==null){moves.delete(el);el._shown=0;el.textContent='—';}else num(el,v,fmt);}
+function renderSpeed(){const s=spd||{},run=spdBusy,live=run?(s.phase==='ping'?0:s.now||0):(s.down||0);
+  num($('#sp-now'),live,spdFmt);
+  $('#sp-arc').style.strokeDashoffset=263.9*(1-spdPart(live));$('#sp-arc').classList.toggle('up',run&&s.phase==='up');
+  $('#sp-unit').textContent=run?`Mb/s · ${tr(s.phase==='up'?'wysyłanie':s.phase==='down'?'pobieranie':'ping')}`:'Mb/s';
+  spdShow('#sp-down',s.down,spdFmt);spdShow('#sp-up',s.up,spdFmt);spdShow('#sp-ping',s.ping,v=>Math.round(v)+' ms');
+  $('#sp-dbar').style.width=100*spdPart(s.down)+'%';$('#sp-ubar').style.width=100*spdPart(s.up)+'%';
+  // ping: im niższy, tym pełniejszy pasek
+  $('#sp-pbar').style.width=s.ping==null?'0':Math.max(8,100-s.ping/2)+'%';$('#sp-pbar').style.background=s.ping==null?'':s.ping<50?'var(--ok)':s.ping<120?'var(--warn)':'var(--err)';
+  const b=$('#sp-go');b.disabled=run;b.classList.toggle('load',run);$('#sp-label').textContent=tr(run?'Trwa test…':spd?'Sprawdź ponownie':'Sprawdź prędkość');}
+async function runSpeed(){if(spdBusy)return;spdBusy=true;spd={phase:'ping'};renderSpeed();busy(1);
+  try{await api('speedStart');
+    for(;;){await new Promise(r=>setTimeout(r,300));spd=await api('speedStatus');if(!spd.running)break;renderSpeed();}
+    if(spd.error)toast(spd.error,1);}catch(e){toast(e.message,1);}
+  spdBusy=false;busy(0);renderSpeed();}
+$('#sp-go').onclick=runSpeed;
+
 /* ── aktualizacja samej aplikacji ── */
 let su={state:'idle',latest:'',current:'',pct:0};
 function renderSelf(){const s=su.state,v=su.latest;
@@ -1230,7 +1340,7 @@ function applyLang(){document.documentElement.lang=lang;
   PAGES.forEach(([id,t])=>$(`#nav button[data-p="${id}"] span`).textContent=tr(t));
   Object.values(GROUPS).forEach(([g,t])=>$(`#nav [data-g="${g}"] span`).textContent=tr(t));renderLegends();
   $$('#lang-seg button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));segKnob();
-  greet(info&&info.user);binText();$('#rp-name').placeholder=tr('Nazwa punktu (opcjonalnie)');renderPoints();renderHealth();renderShop();shopButton();$('#in-q').placeholder=tr('Szukaj programu…');renderNet();renderRepair();renderEasy();renderUpdates();renderSelf();$('#ap-q').placeholder=tr('Szukaj programu…');}
+  greet(info&&info.user);binText();$('#rp-name').placeholder=tr('Nazwa punktu (opcjonalnie)');renderPoints();renderHealth();renderShop();shopButton();$('#in-q').placeholder=tr('Szukaj programu…');renderNet();renderRepair();renderEasy();renderUpdates();renderSelf();hlKey='';renderHealthScore();renderSpeed();$('#ap-q').placeholder=tr('Szukaj programu…');}
 function setLang(l){if(l===lang)return;lang=l;store.set('lang',l);formats();applyLang();
   // przerysuj to, co powstało w JS
   $('#temps').dataset.k='';$('#temps').innerHTML='';if(lastStats)onStats(lastStats);renderHelp();
@@ -1240,7 +1350,7 @@ function setLang(l){if(l===lang)return;lang=l;store.set('lang',l);formats();appl
   $('#ap-q').placeholder=tr('Szukaj programu…');if(loaded.apps){renderApps();if(leftovers&&!$('#ap-left').hidden)renderLeft();}}
 $$('#lang-seg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 
-(async()=>{renderHelp();theme();(store.get('navc')||'').split(',').filter(Boolean).forEach(g=>closed.add(g));go('home');applyLang();binRefresh();checkSelf();
+(async()=>{renderHelp();theme();(store.get('navc')||'').split(',').filter(Boolean).forEach(g=>closed.add(g));go('home');applyLang();temps(null);binRefresh();checkSelf();checkHealth();
   try{info=await api('info');greet(info.user);
   }catch(e){toast(e.message,1);}
 })();
@@ -1261,6 +1371,9 @@ function Mock(cmd,a){const w=(v,ms=400)=>new Promise(r=>setTimeout(()=>r(v),ms))
   if(cmd==='storeIcons')return w(window.__icons||{});
   if(cmd==='storeInstall')return w(true,500);
   if(cmd==='diskHealth')return w([{name:'Example SSD 1TB',type:'SSD',bus:'NVMe',size:1e12,temp:44,used:4,spare:100,hours:5400,written:3.2e13,read:5.1e13,cycles:820,unsafeShutdowns:12,errors:0,warning:false},{name:'Example HDD 2TB',type:'HDD',bus:'SATA',size:2e12,temp:33,used:null,spare:null,hours:21000,written:null,read:null,cycles:900,unsafeShutdowns:null,errors:null,warning:false}]);
+  if(cmd==='health')return w({items:[{id:'startup',penalty:5,value:9},{id:'junk',penalty:5,value:2.1e9}],checkedCount:6},900);
+  if(cmd==='speedStart'){window.__sp=0;return w(true,50);}
+  if(cmd==='speedStatus'){const n=++window.__sp;return w({running:n<14,phase:n<3?'ping':n<9?'down':'up',error:'',now:n<9?n*31:n*3,ping:n>2?14:null,down:n>8?245.3:null,up:n>13?38.1:null},40);}
   if(cmd==='tbwSearch'||cmd==='openAuthor')return w(true,100);
   if(cmd==='checkUpdate')return w({latest:'4.5.0',newer:true},600);
   if(cmd==='selfInstall')return w(true,3000);

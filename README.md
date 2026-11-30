@@ -20,7 +20,7 @@ If Windows SmartScreen appears, click **More info → Run anyway**. The app is n
 
 | Tab | What it does |
 |---|---|
-| **Dashboard** | One button that cleans temporary files, flushes DNS, optimizes drives and restarts Explorer. Temperatures below |
+| **Dashboard** | One button that cleans temporary files, flushes DNS, optimizes drives and restarts Explorer, a PC health score and temperatures |
 | **Easy mode** | Three levels (Light, Boost, Maximum) applied with one button, with undo for settings |
 | **Cleanup** | Temporary files, caches, logs and Recycle Bin, with a size scan first |
 | **Performance** | Game, system, Explorer and taskbar tweaks |
@@ -31,7 +31,7 @@ If Windows SmartScreen appears, click **More info → Run anyway**. The app is n
 | **Uninstaller** | Runs the original uninstaller, then finds leftovers for you to review |
 | **Updates** | App updates through `winget` |
 | **Drives** | Temperature, power-on hours, wear and data written (TBW) |
-| **Network** | Ping test, DNS presets, network reset |
+| **Network** | Internet speed test (Cloudflare servers), ping test, DNS presets, network reset |
 | **Windows repair** | SFC, DISM and CHKDSK |
 | **Restore** | Create, list and delete system restore points |
 
@@ -77,7 +77,7 @@ dotnet publish -c Release -o publish
 
 Optymalizator Windows: szybka pomoc jednym przyciskiem, czyszczenie, ustawienia, pobieranie i odinstalowywanie programów, stan dysków i naprawa systemu.
 
-- **Pulpit** – jeden przycisk: czyszczenie, DNS, optymalizacja dysków i restart Eksploratora, do tego temperatury
+- **Pulpit** – jeden przycisk: czyszczenie, DNS, optymalizacja dysków i restart Eksploratora, do tego wynik zdrowia komputera i temperatury
 - **Łatwa optymalizacja** – poziomy Lekki, Mocny i Maksymalny z cofaniem ustawień
 - **Czyszczenie, Wydajność, Prywatność, Usługi** – z kolorami ryzyka (zielony, żółty, czerwony)
 - **Autostart, Pobieranie aplikacji, Odinstalowywanie, Aktualizacje**
