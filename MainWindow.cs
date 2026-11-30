@@ -18,6 +18,7 @@ public static class Program
     public static void Main()
     {
         var app = new Application { ShutdownMode = ShutdownMode.OnMainWindowClose };
+        SelfUpdate.CleanUp();
         app.Run(new MainWindow());
     }
 }
@@ -223,7 +224,7 @@ public sealed class MainWindow : Window
                 Post(new { type = "reply", id, result = true });
                 return;
             }
-            var result = await Task.Run(() => Api.Handle(cmd, args));
+            var result = await Task.Run(() => Api.Run(cmd, args));
             Post(new { type = "reply", id, result });
         }
         catch (Exception ex)
@@ -238,9 +239,27 @@ public static class Api
     static string S(JsonElement a, string p) => a.GetProperty(p).GetString()!;
     static bool B(JsonElement a, string p) => a.GetProperty(p).GetBoolean();
 
-    public static object? Handle(string cmd, JsonElement a) => cmd switch
+    // zadania zmieniające system; w ich trakcie aplikacja nie może się zrestartować
+    static readonly HashSet<string> Long =
+        ["clean", "binEmpty", "action", "setTweak", "setStartup", "removeStartup", "setDns", "netReset", "storeInstall",
+         "update", "uninstall", "removeLeftovers", "pointCreate", "pointDelete"];
+    static int working;
+    public static int Working => Volatile.Read(ref working);
+
+    public static object? Run(string cmd, JsonElement a)
+    {
+        if (!Long.Contains(cmd)) return Handle(cmd, a);
+        Interlocked.Increment(ref working);
+        try { return Handle(cmd, a); }
+        finally { Interlocked.Decrement(ref working); }
+    }
+
+    static object? Handle(string cmd, JsonElement a) => cmd switch
     {
         "info" => new { user = Environment.UserName },
+        "checkUpdate" => SelfUpdate.Check(),
+        "selfInstall" => SelfUpdate.Install(),
+        "selfProgress" => SelfUpdate.Progress(),
         "scan" => Cleaner.Scan(),
         "clean" => Cleaner.Clean(a.EnumerateArray().Select(x => x.GetString()!).ToArray()),
         "tweaks" => Tweaks.List(),

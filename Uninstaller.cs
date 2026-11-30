@@ -19,6 +19,27 @@ public static class Uninstaller
 
     const string UninstallPath = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
     static readonly object Gate = new();
+
+    // dodatki preinstalowane w Windows, bez których system działa normalnie (nazwy pakietów)
+    static readonly HashSet<string> JunkPackages = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "Clipchamp.Clipchamp", "Microsoft.3DBuilder", "Microsoft.BingFinance", "Microsoft.BingNews", "Microsoft.BingSports",
+        "Microsoft.Getstarted", "Microsoft.Microsoft3DViewer", "Microsoft.MicrosoftOfficeHub", "Microsoft.MicrosoftSolitaireCollection",
+        "Microsoft.MixedReality.Portal", "Microsoft.News", "Microsoft.People", "Microsoft.Print3D", "Microsoft.SkypeApp",
+        "Microsoft.WindowsFeedbackHub", "Microsoft.WindowsMaps", "Microsoft.ZuneVideo", "MicrosoftCorporationII.MicrosoftFamily",
+        "king.com.CandyCrushSaga", "king.com.CandyCrushSodaSaga", "king.com.CandyCrushFriends"
+    };
+
+    // znane niechciane dodatki i "przyspieszacze" instalowane jako zwykłe programy (początek nazwy)
+    static readonly string[] JunkPrograms =
+    [
+        "Advanced SystemCare", "Ask Toolbar", "ByteFence", "Driver Booster", "Driver Easy", "OneStart", "Reimage",
+        "Restoro", "Segurazo", "Wave Browser", "WebDiscover"
+    ];
+
+    static bool Junk(App a) => a.Hive == "APPX"
+        ? JunkPackages.Contains(a.Key.Split('_')[0])
+        : JunkPrograms.Any(n => a.Name.StartsWith(n, StringComparison.OrdinalIgnoreCase));
     static Dictionary<string, App> apps = new();
     static List<Item> found = new();
     static string? foundFor;
@@ -60,7 +81,7 @@ public static class Uninstaller
         foreach (var a in StoreApps()) map[a.Id] = a;
         lock (Gate) apps = map;
         return map.Values.OrderBy(a => a.Name, StringComparer.CurrentCultureIgnoreCase)
-            .Select(a => new { id = a.Id, name = a.Name, version = a.Version, publisher = a.Publisher, size = a.Size, date = a.Date, store = a.Hive == "APPX" })
+            .Select(a => new { id = a.Id, name = a.Name, version = a.Version, publisher = a.Publisher, size = a.Size, date = a.Date, store = a.Hive == "APPX", junk = Junk(a) })
             .ToArray();
     }
 

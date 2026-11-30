@@ -125,6 +125,19 @@ public static class DiskSmart
         return true;
     }
 
+    /// <summary>Model dysku fizycznego, na którym jest zainstalowany Windows.</summary>
+    public static string? SystemDiskName()
+    {
+        var letter = Path.GetPathRoot(Environment.SystemDirectory)!.TrimEnd('\\');
+        using var volume = CreateFile($@"\\.\{letter}", 0, 3, IntPtr.Zero, 3, 0, IntPtr.Zero);
+        var number = new byte[12];
+        // IOCTL_STORAGE_GET_DEVICE_NUMBER: numer dysku fizycznego dla woluminu
+        if (volume.IsInvalid || !DeviceIoControl(volume, 0x2D1080, null, 0, number, number.Length, out _, IntPtr.Zero)) return null;
+        using var h = CreateFile($@"\\.\PhysicalDrive{BitConverter.ToInt32(number, 4)}", 0, 3, IntPtr.Zero, 3, 0, IntPtr.Zero);
+        var desc = h.IsInvalid ? null : Query(h, 0, 1024);
+        return desc == null ? null : $"{Text(desc, 12)} {Text(desc, 16)}".Trim();
+    }
+
     public static List<Disk> Read()
     {
         var list = new List<Disk>();

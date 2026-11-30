@@ -204,6 +204,33 @@ h1{font-size:32px}
 .ez-st.ok{color:var(--ok)}.ez-st.err{color:var(--err)}
 body{padding-top:36px}
 .tbar{position:fixed;top:0;left:0;right:0;height:36px;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;background:var(--side);border-bottom:1px solid var(--line);z-index:30;app-region:drag;-webkit-app-region:drag}
+#su-pill{position:absolute;left:25.5px;top:4px;width:184px;height:27px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 14px;border:0;border-radius:9px;background:var(--accent,#d97757);color:#fff;font:600 13px/1 Inter,sans-serif;cursor:pointer;app-region:no-drag;-webkit-app-region:no-drag;transition:filter .15s,transform .12s}
+#su-pill[hidden]{display:none}
+#su-pill:hover{filter:brightness(1.1)}
+#su-pill:active{transform:scale(.96)}
+#su-pill b{font-weight:600;position:relative;white-space:nowrap}
+#su-pill svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.su-ico{position:relative}
+.su-fill{position:absolute;inset:0;border-radius:inherit;background:rgba(0,0,0,.28);transform-origin:right;transform:scaleX(0);transition:transform .4s}
+#su-pill.busy{cursor:progress}
+#su-pill.busy .su-fill{transform:scaleX(var(--left,1))}
+.su-shine{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.su-shine::after{content:'';position:absolute;top:0;bottom:0;width:36px;left:-50px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent)}
+.su-sparks{position:absolute;left:50%;top:50%;pointer-events:none}
+.su-sparks i{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#ffb08a;opacity:0}
+#su-pill::after{content:'';position:absolute;inset:0;border-radius:inherit;border:2px solid #ffb08a;opacity:0;pointer-events:none}
+#su-pill.drop{animation:su-drop .9s cubic-bezier(.3,.7,.4,1) both}
+#su-pill.drop::after{animation:su-ring .8s .42s ease-out}
+#su-pill.drop .su-sparks i{animation:su-spark .7s .42s ease-out}
+#su-pill:not(.busy):not(.drop){animation:su-blink 1.5s ease-in-out infinite}
+#su-pill.drop .su-shine::after{animation:su-shine .8s .5s ease}
+.su-sparks i:nth-child(1){--x:-96px;--y:-3px}.su-sparks i:nth-child(2){--x:-70px;--y:19px}.su-sparks i:nth-child(3){--x:-28px;--y:27px}.su-sparks i:nth-child(4){--x:24px;--y:28px}
+.su-sparks i:nth-child(5){--x:72px;--y:20px}.su-sparks i:nth-child(6){--x:100px;--y:0px}.su-sparks i:nth-child(7){--x:58px;--y:-14px}.su-sparks i:nth-child(8){--x:-56px;--y:-14px}
+@keyframes su-drop{0%{transform:translateY(-46px) scale(.8,1.2);opacity:0}45%{transform:translateY(3px) scale(1.12,.8);opacity:1}65%{transform:translateY(-7px) scale(.96,1.05)}82%{transform:translateY(1px) scale(1.04,.95)}100%{transform:none}}
+@keyframes su-ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.22,1.8)}}
+@keyframes su-spark{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+@keyframes su-shine{to{left:calc(100% + 20px)}}
+@keyframes su-blink{0%,100%{opacity:1}50%{opacity:.45}}
 .wbtns{display:flex;gap:2px;app-region:no-drag;-webkit-app-region:no-drag}
 .wbtns button{width:42px;height:28px;border-radius:7px;display:grid;place-items:center;transition:filter .15s,transform .12s}
 .wbtns button:active{transform:scale(.9)}
@@ -330,6 +357,7 @@ nav{margin-top:8px}
 </head>
 <body>
 <div class="tbar">
+  <button id="su-pill" hidden><i class="su-fill"></i><span class="su-ico"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></span><b id="su-text"></b><i class="su-shine"></i><span class="su-sparks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
   <div class="wbtns">
     <button id="w-min" title="Minimalizuj"><svg viewBox="0 0 14 14"><path d="M3 7h8"/></svg></button>
     <button id="w-max" title="Maksymalizuj"><svg viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" rx="0.5"/></svg></button>
@@ -426,6 +454,7 @@ nav{margin-top:8px}
     <p class="lead">Usuń program i to, co po nim zostało.</p>
     <div id="ap-main">
       <input class="search" id="ap-q" type="search" autocomplete="off">
+      <div class="chips" id="ap-cats"></div>
       <div class="duo" id="ap-list"></div>
     </div>
     <div id="ap-left" hidden>
@@ -513,7 +542,9 @@ nav{margin-top:8px}
         <label class="sw"><input type="checkbox" id="anim-sw" checked><span></span></label></div>
     </div>
     <div class="sec">O aplikacji</div>
-    <div class="list"><div class="row"><div class="row-t"><div class="row-n">Tweakly 4.3.0</div><div class="row-d">Lekki optymalizator Windows · .NET 9 + WebView2</div></div></div></div>
+    <div class="list"><div class="row"><div class="row-t"><div class="row-n">Tweakly 4.4.0</div><div class="row-d">Lekki optymalizator Windows · .NET 9 + WebView2</div></div></div>
+      <div class="row"><div class="row-t"><div class="row-n">Aktualizacja aplikacji</div><div class="row-d" id="su-info"></div></div>
+        <div class="row-btns"><button class="btn pri" id="su-get" hidden>Aktualizuj</button><button class="btn" id="su-check"><span class="sp"></span>Sprawdź aktualizacje</button></div></div></div>
   </section>
 </main>
 <div class="modal" id="md" hidden><div>
@@ -583,7 +614,7 @@ const EN={
  'Procesor':'Processor','Karta graficzna':'Graphics card',
  'Temperatura':'Temperature',
  'Pobieranie':'Download','Wysyłanie':'Upload','Odczyt':'Read','Zapis':'Write','Dyski':'Drives',
- 'Temperatury':'Temperatures','Odczytywanie czujników…':'Reading sensors…','GPU – hot spot':'GPU hot spot',
+ 'Temperatury':'Temperatures','Odczytywanie czujników…':'Reading sensors…',
  'Temperatura procesora wymaga sterownika PawnIO.':'CPU temperature requires the PawnIO driver.','Włącz temperaturę procesora':'Enable CPU temperature','Zainstalować sterownik PawnIO?':'Install the PawnIO driver?','Zainstaluj':'Install',
  'Tweakly pobierze i zainstaluje przez winget sterownik PawnIO (autor: namazso, darmowy). Potwierdzając, akceptujesz jego licencję.':'Tweakly will download and install the PawnIO driver (by namazso, freeware) using winget. By confirming you accept its license.',
  'Instalowanie PawnIO…':'Installing PawnIO…','Zainstalowano PawnIO — uruchom Tweakly ponownie':'PawnIO installed — restart Tweakly','Nie udało się zainstalować automatycznie. Otwarto pawnio.eu':'Automatic install failed. Opened pawnio.eu',
@@ -603,7 +634,7 @@ const EN={
  'Wygląd i bezpieczeństwo aplikacji.':'Appearance and safety.','Język':'Language','Język aplikacji':'App language','Motyw':'Theme','Wygląd aplikacji':'App appearance',
  'Systemowy':'System','Ciemny':'Dark','Jasny':'Light','Animacje':'Animations','Wyłącz, aby zużywać jeszcze mniej zasobów':'Turn off to use even fewer resources',
  'Utwórz':'Create',
- 'O aplikacji':'About','Lekki optymalizator Windows · .NET 9 + WebView2':'Lightweight Windows optimizer · .NET 9 + WebView2',
+ 'O aplikacji':'About','Nie znaleziono zbędnych programów':'No unnecessary apps found','Zalecane':'Recommended','Zalecane do usunięcia':'Recommended to remove','Aktualizacja aplikacji':'App update','Sprawdź aktualizacje':'Check for updates','Masz najnowszą wersję':'You have the latest version','Nowa wersja':'New version','Aktualizowanie…':'Updating…','Uruchamianie…':'Restarting…','Aktualizacja już trwa':'An update is already running','Poczekaj, aż skończy się bieżące zadanie':'Wait for the current task to finish','Wydanie nie ma pliku, który można bezpiecznie zainstalować':'The release has no file that can be installed safely','Nie udało się zaktualizować aplikacji':'Could not update the app','Pobrany plik jest uszkodzony':'The downloaded file is damaged','Nie udało się sprawdzić aktualizacji':'Could not check for updates','Sprawdzanie…':'Checking…','Sprawdza, czy jest nowsza wersja Tweakly':'Checks whether a newer Tweakly version exists','Lekki optymalizator Windows · .NET 9 + WebView2':'Lightweight Windows optimizer · .NET 9 + WebView2',
  'po restarcie':'after restart','Brak pozycji':'Nothing here','Nie udało się wczytać':'Could not load','Włączono':'Turned on','Wyłączono':'Turned off',
  'Brak programów w autostarcie':'No startup apps','Bieżący użytkownik':'Current user','Wszyscy użytkownicy':'All users','Wszyscy (32-bit)':'All users (32-bit)',
  'Optymalizacja dysków może potrwać kilka minut…':'Optimizing drives may take a few minutes…',
@@ -736,8 +767,7 @@ function onStats(s){
 function temps(T){const box=$('#temps');
   if(!T){if(!box.children.length)box.innerHTML=`<div class="tcard"><span class="tn">${tr('Odczytywanie czujników…')}</span><b>—</b></div>`;return;}
   const rows=[[tr('Procesor'),T.cpu,95,'cpu'],[tr('Karta graficzna'),T.gpu,90,'gpu']];
-  if(T.gpuHot!=null)rows.push([tr('GPU – hot spot'),T.gpuHot,105,'gpu']);
-  (T.disks||[]).forEach(d=>rows.push([d.name,d.temp,75,'disk']));
+  if(T.disk)rows.push([T.disk.name,T.disk.temp,75,'disk']);
   const key=rows.map(r=>r[0]).join('|');
   if(box.dataset.k!==key){box.dataset.k=key;box.innerHTML=rows.map(r=>`<div class="tcard"><div class="th">${svg(r[3])}<span class="tn" title="${esc(r[0])}">${esc(r[0])}</span></div><b></b><div class="bar"><i></i></div><small></small></div>`).join('');}
   rows.forEach(([n,t,max],i)=>{const el=box.children[i],v=el.querySelector('b'),bar=el.querySelector('i');
@@ -869,16 +899,19 @@ $('#st-list').addEventListener('click',async e=>{const b=e.target.closest('[data
 /* ── odinstalowywanie ── */
 let appIcons={};
 const appIcon=a=>appIcons[a.id]?`<img class="appic" src="${esc(appIcons[a.id])}" alt="" decoding="async">`:`<div class="avatar" style="border-radius:8px">${esc(a.name[0].toUpperCase())}</div>`;
-let appList=[],appCur=null,leftovers=null,appBusy=false;
+let appList=[],appCur=null,leftovers=null,appBusy=false,appCat='all';
 async function loadApps(){const el=$('#ap-list');skeleton(el,8);busy(1);
   try{appList=await api('apps');renderApps();
     api('appIcons').then(i=>{appIcons=i||{};renderApps();}).catch(()=>{});}
   catch(e){loaded.apps=0;toast(e.message,1);el.innerHTML=`<div class="empty">${tr('Nie udało się wczytać')}</div>`;}finally{busy(0);}}
 function appDate(d){return /^\d{8}$/.test(d)?`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)}`:'';}
 function renderApps(){const q=$('#ap-q').value.trim().toLowerCase();
-  const l=appList.filter(a=>!q||(a.name+' '+a.publisher).toLowerCase().includes(q));
-  $('#ap-list').innerHTML=l.map(a=>`<div class="row" style="--i:0">${appIcon(a)}<div class="row-t" title="${esc(a.name)}"><div class="row-n"><span class="nm">${esc(a.name)}</span>${a.store?`<span class="badge">${tr('Sklep')}</span>`:''}</div><div class="row-d">${esc([a.publisher,a.version,appDate(a.date)].filter(Boolean).join(' · '))}</div></div><span class="sz">${a.size?fb(a.size):'—'}</span><button class="btn" data-un="${esc(a.id)}" ${appBusy?'disabled':''}>${tr('Odinstaluj')}</button></div>`).join('')||`<div class="empty">${tr('Brak programów')}</div>`;}
+  const found=appList.filter(a=>!q||(a.name+' '+a.publisher).toLowerCase().includes(q));
+  $('#ap-cats').innerHTML=[['all','Wszystkie'],['junk','Zalecane do usunięcia']].map(([c,t])=>`<button data-cat="${c}" class="${appCat===c?'on':''}">${tr(t)}<span>${c==='all'?found.length:found.filter(a=>a.junk).length}</span></button>`).join('');
+  const l=appCat==='junk'?found.filter(a=>a.junk):found;
+  $('#ap-list').innerHTML=l.map(a=>`<div class="row" style="--i:0">${appIcon(a)}<div class="row-t" title="${esc(a.name)}"><div class="row-n"><span class="nm">${esc(a.name)}</span>${a.junk?`<span class="risk ok">${tr('Zalecane')}</span>`:''}${a.store?`<span class="badge">${tr('Sklep')}</span>`:''}</div><div class="row-d">${esc([a.publisher,a.version,appDate(a.date)].filter(Boolean).join(' · '))}</div></div><span class="sz">${a.size?fb(a.size):'—'}</span><button class="btn" data-un="${esc(a.id)}" ${appBusy?'disabled':''}>${tr('Odinstaluj')}</button></div>`).join('')||`<div class="empty">${tr(appCat==='junk'?'Nie znaleziono zbędnych programów':'Brak programów')}</div>`;}
 $('#ap-q').oninput=renderApps;
+$('#ap-cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b){appCat=b.dataset.cat;renderApps();}};
 function ask(title,text,yes,restore){return new Promise(res=>{$('#md-t').textContent=title;$('#md-p').textContent=text;$('#md-yes').textContent=yes;$('#md-rl').hidden=!restore;$('#md').hidden=false;$('#md-no').focus();
   const done=v=>{$('#md').hidden=true;res(v);};$('#md-no').onclick=()=>done(false);$('#md-yes').onclick=()=>done(true);});}
 function showLeft(on){$('#ap-main').hidden=on;$('#ap-left').hidden=!on;$('#main').scrollTop=0;}
@@ -1138,6 +1171,26 @@ const aSw=$('#anim-sw');anim=store.get('anim')!=='0';aSw.checked=anim;
 function applyAnim(){let s=$('#noanim');if(!anim&&!s){s=document.createElement('style');s.id='noanim';s.textContent='*,*::before,*::after{animation:none!important;transition:none!important}';document.head.appendChild(s);}if(anim&&s)s.remove();}
 aSw.onchange=()=>{anim=aSw.checked;store.set('anim',anim?'1':'0');applyAnim();};applyAnim();
 
+/* ── aktualizacja samej aplikacji ── */
+let su={state:'idle',latest:'',current:'',pct:0};
+function renderSelf(){const s=su.state,v=su.latest;
+  $('#su-info').textContent=s==='new'?`${tr('Nowa wersja')}: ${v}`:s==='install'?`${tr('Aktualizowanie…')} ${su.pct}%`:s==='ok'?`${tr('Masz najnowszą wersję')} (${su.current})`:tr({busy:'Sprawdzanie…',err:'Nie udało się sprawdzić aktualizacji'}[s]||'Sprawdza, czy jest nowsza wersja Tweakly');
+  const upd=s==='new'||s==='install';
+  $('#su-get').hidden=!upd;$('#su-get').disabled=s==='install';$('#su-get').textContent=tr('Aktualizuj');
+  const b=$('#su-check');b.disabled=s==='busy'||s==='install';b.classList.toggle('load',s==='busy');
+  const p=$('#su-pill'),appear=upd&&p.hidden;p.hidden=!upd;p.classList.toggle('busy',s==='install');p.style.setProperty('--left',1-su.pct/100);
+  $('#su-text').textContent=s==='install'?(su.pct<100?`${su.pct}%`:tr('Uruchamianie…')):`${tr('Aktualizuj')} · v${v}`;p.title=upd?`${tr('Nowa wersja')}: ${v}`:'';
+  if(appear)p.classList.add('drop');}
+/* po wylądowaniu przycisk zaczyna migać */
+$('#su-pill').addEventListener('animationend',e=>{if(e.animationName==='su-drop')setTimeout(()=>e.target.classList.remove('drop'),600);});
+async function checkSelf(){if(su.state==='busy'||su.state==='install')return;const had=su.state==='new'?su:null;su={...su,state:had?'new':'busy'};renderSelf();
+  try{const r=await api('checkUpdate');su={state:r.newer?'new':'ok',latest:r.latest,current:r.current,pct:0};}catch(e){su=had||{...su,state:'err'};if(had)toast(e.message,1);}
+  renderSelf();}
+async function installSelf(){if(su.state!=='new')return;su={...su,state:'install',pct:0};renderSelf();
+  const t=setInterval(async()=>{const n=await api('selfProgress').catch(()=>0);if(su.state==='install'&&n>su.pct){su.pct=n;renderSelf();}},500);
+  try{await api('selfInstall');su.pct=100;renderSelf();}catch(e){su={...su,state:'new',pct:0};renderSelf();toast(e.message,1);}
+  finally{clearInterval(t);}}
+$('#su-check').onclick=checkSelf;$('#su-get').onclick=installSelf;$('#su-pill').onclick=installSelf;
 /* ── start ── */
 function greet(name){const h=new Date().getHours();const g=tr(h<5?'Dobranoc':h<12?'Dzień dobry':h<18?'Dzień dobry (popołudnie)':'Dobry wieczór');$('#hello').textContent=name?`${g}, ${name}`:g;}
 
@@ -1151,7 +1204,7 @@ function applyLang(){document.documentElement.lang=lang;
   PAGES.forEach(([id,t])=>$(`#nav button[data-p="${id}"] span`).textContent=tr(t));
   Object.values(GROUPS).forEach(([g,t])=>$(`#nav [data-g="${g}"] span`).textContent=tr(t));renderLegends();
   $$('#lang-seg button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));segKnob();
-  greet(info&&info.user);binText();$('#rp-name').placeholder=tr('Nazwa punktu (opcjonalnie)');renderPoints();renderHealth();renderShop();shopButton();$('#in-q').placeholder=tr('Szukaj programu…');renderNet();renderRepair();renderEasy();renderUpdates();$('#ap-q').placeholder=tr('Szukaj programu…');}
+  greet(info&&info.user);binText();$('#rp-name').placeholder=tr('Nazwa punktu (opcjonalnie)');renderPoints();renderHealth();renderShop();shopButton();$('#in-q').placeholder=tr('Szukaj programu…');renderNet();renderRepair();renderEasy();renderUpdates();renderSelf();$('#ap-q').placeholder=tr('Szukaj programu…');}
 function setLang(l){if(l===lang)return;lang=l;store.set('lang',l);formats();applyLang();
   // przerysuj to, co powstało w JS
   $('#temps').dataset.k='';$('#temps').innerHTML='';if(lastStats)onStats(lastStats);renderHelp();
@@ -1161,7 +1214,7 @@ function setLang(l){if(l===lang)return;lang=l;store.set('lang',l);formats();appl
   $('#ap-q').placeholder=tr('Szukaj programu…');if(loaded.apps){renderApps();if(leftovers&&!$('#ap-left').hidden)renderLeft();}}
 $$('#lang-seg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 
-(async()=>{renderHelp();theme();(store.get('navc')||'').split(',').filter(Boolean).forEach(g=>closed.add(g));go('home');applyLang();binRefresh();
+(async()=>{renderHelp();theme();(store.get('navc')||'').split(',').filter(Boolean).forEach(g=>closed.add(g));go('home');applyLang();binRefresh();checkSelf();
   try{info=await api('info');greet(info.user);
   }catch(e){toast(e.message,1);}
 })();
@@ -1183,6 +1236,9 @@ function Mock(cmd,a){const w=(v,ms=400)=>new Promise(r=>setTimeout(()=>r(v),ms))
   if(cmd==='storeInstall')return w(true,500);
   if(cmd==='diskHealth')return w([{name:'Example SSD 1TB',type:'SSD',bus:'NVMe',size:1e12,temp:44,used:4,spare:100,hours:5400,written:3.2e13,read:5.1e13,cycles:820,unsafeShutdowns:12,errors:0,warning:false},{name:'Example HDD 2TB',type:'HDD',bus:'SATA',size:2e12,temp:33,used:null,spare:null,hours:21000,written:null,read:null,cycles:900,unsafeShutdowns:null,errors:null,warning:false}]);
   if(cmd==='tbwSearch')return w(true,100);
+  if(cmd==='checkUpdate')return w({latest:'4.5.0',newer:true},600);
+  if(cmd==='selfInstall')return w(true,3000);
+  if(cmd==='selfProgress')return w(Math.min(100,(su.pct||0)+17),50);
   if(cmd==='updates')return w([{id:'a.b',name:'Example Player',version:'1.0',available:'1.2'},{id:'c.d',name:'Sample Notes',version:'3',available:'4'}]);
   if(cmd==='update')return w(true);
   if(cmd==='removeStartup'||cmd==='pointDelete')return w(true);
@@ -1191,7 +1247,7 @@ function Mock(cmd,a){const w=(v,ms=400)=>new Promise(r=>setTimeout(()=>r(v),ms))
   if(cmd==='startup')return w([{id:'0|Discord',kind:'run',name:'Discord',cmd:'C:\\Users\\x\\AppData\\Local\\Discord\\Update.exe --processStart Discord.exe',scope:'Bieżący użytkownik',on:true},{id:'0|Steam',kind:'task',missing:true,name:'Steam',cmd:'"C:\\Program Files (x86)\\Steam\\steam.exe" -silent',scope:'Bieżący użytkownik',on:false}],500);
   if(cmd==='setTweak'||cmd==='setStartup')return w(a.on,400);
   if(cmd==='action')return w('Gotowe',1500);
-  if(cmd==='apps')return w([{id:'1',name:'Example Player',version:'3.2',publisher:'Example Ltd',size:2.4e8,date:'20260301',store:false},{id:'2',name:'Sample Notes',version:'1.0',publisher:'Sample',size:0,date:'',store:true}]);
+  if(cmd==='apps')return w([{id:'1',name:'Example Player',version:'3.2',publisher:'Example Ltd',size:2.4e8,date:'20260301',store:false},{id:'2',name:'Sample Solitaire',version:'1.0',publisher:'Sample',size:0,date:'',store:true,junk:true}]);
   if(cmd==='appIcons'||cmd==='startupIcons')return w({});
   if(cmd==='bin')return w({count:12,size:3.4e8},50);
   if(cmd==='binEmpty'||cmd==='binOpen')return w(true);
@@ -1199,7 +1255,7 @@ function Mock(cmd,a){const w=(v,ms=400)=>new Promise(r=>setTimeout(()=>r(v),ms))
   if(cmd==='leftovers')return w([{index:0,type:'folder',path:'C:\\Program Files\\Example Player',sure:true,size:5e6},{index:1,type:'key',path:'HKCU\\SOFTWARE\\Example Player',sure:true,size:0},{index:2,type:'file',path:'C:\\Users\\x\\Desktop\\Example Player Help.lnk',sure:false,size:1200}],700);
   if(cmd==='removeLeftovers')return w({done:a.items.length,failed:0},700);
   return w(null);}
-if(!WV)setInterval(()=>{const r=()=>Math.random();onStats({temps:{cpu:44+r()*4,gpu:46+r()*4,gpuHot:56+r()*5,pawnio:true,disks:[{name:'Example SSD 1TB',temp:50}]}});},1000);
+if(!WV)setInterval(()=>{const r=()=>Math.random();onStats({temps:{cpu:44+r()*4,gpu:46+r()*4,pawnio:true,disk:{name:'Example SSD 1TB',temp:50}}});},1000);
 </script>
 </body>
 </html>

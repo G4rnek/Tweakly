@@ -10,7 +10,7 @@
     <ApplicationIcon>Tweakly.ico</ApplicationIcon>
     <AssemblyName>Tweakly</AssemblyName>
     <RootNamespace>Tweakly</RootNamespace>
-    <Version>4.3.0</Version>
+    <Version>4.4.0</Version>
     <!-- jeden plik .exe działający bez instalowania .NET -->
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>

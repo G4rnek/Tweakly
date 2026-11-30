@@ -166,6 +166,8 @@ public static class Repair
         return true;
     }
 
+    public static bool Busy { get { lock (Gate) return running; } }
+
     public static object Status()
     {
         lock (Gate)

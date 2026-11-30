@@ -13,8 +13,9 @@ public sealed class Temps : IDisposable
     Computer? pc;
     volatile bool ready;
     DateTime cpuGpuT = DateTime.MinValue, diskT = DateTime.MinValue;
-    double? cpu, gpu, gpuHot;
-    List<object> disks = new();
+    double? cpu, gpu;
+    object? disk;
+    readonly Lazy<string?> system = new(DiskSmart.SystemDiskName);
 
     public static bool PawnIO =>
         Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PawnIO") != null;
@@ -48,7 +49,7 @@ public sealed class Temps : IDisposable
         if (fast)
         {
             cpuGpuT = now;
-            double? c = null, g = null, gh = null;
+            double? c = null, g = null;
             foreach (var h in pc.Hardware)
             {
                 bool isGpu = h.HardwareType is HardwareType.GpuNvidia or HardwareType.GpuAmd or HardwareType.GpuIntel;
@@ -65,26 +66,39 @@ public sealed class Temps : IDisposable
                 else if (g == null || h.HardwareType != HardwareType.GpuIntel)
                 {
                     g = R((ts.FirstOrDefault(x => x.Name == "GPU Core") ?? ts[0]).Value);
-                    gh = R(ts.FirstOrDefault(x => x.Name.Contains("Hot Spot"))?.Value);
                 }
             }
-            cpu = c; gpu = g; gpuHot = gh;
+            cpu = c; gpu = g;
         }
 
         if (slow)
         {
             diskT = now;
-            var list = new List<object>();
-            foreach (var h in pc.Hardware.Where(h => h.HardwareType == HardwareType.Storage))
+            disk = null;
+            // tylko dysk z Windowsem
+            var drives = pc.Hardware.Where(h => h.HardwareType == HardwareType.Storage).ToList();
+            var main = drives.FirstOrDefault(h => Same(h.Name, system.Value)) ?? (drives.Count == 1 ? drives[0] : null);
+            if (main != null)
             {
-                try { h.Update(); } catch { continue; }
-                var t = TempSensors(h).FirstOrDefault();
-                if (t != null) list.Add(new { name = h.Name, temp = R(t.Value) });
+                try
+                {
+                    main.Update();
+                    if (TempSensors(main).FirstOrDefault() is { } s) disk = new { name = main.Name, temp = R(s.Value) };
+                }
+                catch { }
             }
-            disks = list;
         }
 
-        return new { cpu, gpu, gpuHot, disks, pawnio = PawnIO };
+        return new { cpu, gpu, disk, pawnio = PawnIO };
+    }
+
+    // nazwy z Windows i z biblioteki różnią się czasem spacjami albo nazwą producenta
+    static bool Same(string a, string? b)
+    {
+        static string N(string s) => new(s.Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant).ToArray());
+        if (b == null) return false;
+        string x = N(a), y = N(b);
+        return x.Length > 0 && y.Length > 0 && (x.Contains(y) || y.Contains(x));
     }
 
     public void Dispose()

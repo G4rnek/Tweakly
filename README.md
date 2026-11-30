@@ -37,6 +37,7 @@ If Windows SmartScreen appears, click **More info → Run anyway**. The app is n
 
 Every cleanup category and tweak has a risk label: green (safe), yellow (caution) or red (risky).
 Dark and light theme, English and Polish, collapsible menu groups.
+At startup Tweakly asks GitHub whether a newer release exists and tells you. When there is one, an **Update** button appears in the title bar: one click downloads it, verifies its SHA-256 checksum, replaces the app and restarts it. Nothing is installed without that click.
 
 ## Requirements
 
