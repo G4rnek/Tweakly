@@ -231,6 +231,13 @@ body{padding-top:36px}
 @keyframes su-spark{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
 @keyframes su-shine{to{left:calc(100% + 20px)}}
 @keyframes su-blink{0%,100%{opacity:1}50%{opacity:.45}}
+.rr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.rr-grid #rr-list{grid-template-columns:1fr;align-content:start;margin:0}
+.rr-grid .rr-res{display:flex;flex-direction:column;margin:0;min-height:0}
+.rr-grid #rr-out{flex:1 1 0;height:auto;min-height:220px;margin-bottom:0}
+@media (max-width:900px){.rr-grid{grid-template-columns:1fr}}
+.avatar.au{background:var(--accent);color:#fff;font-weight:700}
+.row-d.au-d{white-space:normal}
 .wbtns{display:flex;gap:2px;app-region:no-drag;-webkit-app-region:no-drag}
 .wbtns button{width:42px;height:28px;border-radius:7px;display:grid;place-items:center;transition:filter .15s,transform .12s}
 .wbtns button:active{transform:scale(.9)}
@@ -499,6 +506,7 @@ nav{margin-top:8px}
     <div class="hdr"><div><h2>Aktualizacje</h2><p class="lead">Nowsze wersje programów dostępne przez winget.</p></div>
       <div class="row-btns"><button class="btn" id="up-scan"><span class="sp"></span><svg class="ic" viewBox="0 0 24 24" data-i="refresh"></svg>Sprawdź ponownie</button>
       <button class="btn pri" id="up-all" disabled><span class="sp"></span>Aktualizuj wszystko</button></div></div>
+    <div class="chips" id="up-cats"></div>
     <div class="duo" id="up-list"></div>
   </section>
 
@@ -524,8 +532,10 @@ nav{margin-top:8px}
   <section class="page" id="p-repair">
     <h2>Naprawa Windows</h2>
     <p class="lead">Wbudowane narzędzia systemu. Mogą działać od kilku do kilkudziesięciu minut.</p>
+    <div class="rr-grid">
     <div class="duo opt" id="rr-list"></div>
-    <div class="card" style="margin-top:12px"><div class="card-h"><span id="rr-title">Wynik</span><span class="chip" id="rr-state">—</span></div><pre id="rr-out"></pre></div>
+    <div class="card rr-res"><div class="card-h"><span id="rr-title">Wynik</span><span class="chip" id="rr-state">—</span></div><pre id="rr-out"></pre></div>
+    </div>
   </section>
 
 
@@ -542,9 +552,17 @@ nav{margin-top:8px}
         <label class="sw"><input type="checkbox" id="anim-sw" checked><span></span></label></div>
     </div>
     <div class="sec">O aplikacji</div>
-    <div class="list"><div class="row"><div class="row-t"><div class="row-n">Tweakly 4.4.0</div><div class="row-d">Lekki optymalizator Windows · .NET 9 + WebView2</div></div></div>
+    <div class="list"><div class="row"><div class="row-t"><div class="row-n">Tweakly 4.5.0</div><div class="row-d">Lekki optymalizator Windows · .NET 9 + WebView2</div></div></div>
       <div class="row"><div class="row-t"><div class="row-n">Aktualizacja aplikacji</div><div class="row-d" id="su-info"></div></div>
         <div class="row-btns"><button class="btn pri" id="su-get" hidden>Aktualizuj</button><button class="btn" id="su-check"><span class="sp"></span>Sprawdź aktualizacje</button></div></div></div>
+    <div class="sec">Autor</div>
+    <div class="list"><div class="row"><div class="avatar au">G</div><div class="row-t"><div class="row-n">G4rnek</div><div class="row-d au-d">Cześć! Tworzę Tweakly, żeby dbanie o Windows było proste, ładne i bez zbędnych dodatków.</div></div><div class="row-btns"><button class="btn" id="au-gh">GitHub</button></div></div></div>
+    <div class="sec">Podziękowania</div>
+    <div class="list">
+      <div class="row"><div class="row-t"><div class="row-n">Pomysł i wykonanie</div><div class="row-d">G4rnek · pomoc w programowaniu: Claude (AI od Anthropic)</div></div></div>
+      <div class="row"><div class="row-t"><div class="row-n">Inspiracja</div><div class="row-d">hellzerg/optimizer</div></div></div>
+      <div class="row"><div class="row-t"><div class="row-n">Biblioteki i czcionki</div><div class="row-d">LibreHardwareMonitor · Microsoft WebView2 · Inter · Source Serif 4</div></div></div>
+    </div>
   </section>
 </main>
 <div class="modal" id="md" hidden><div>
@@ -634,7 +652,7 @@ const EN={
  'Wygląd i bezpieczeństwo aplikacji.':'Appearance and safety.','Język':'Language','Język aplikacji':'App language','Motyw':'Theme','Wygląd aplikacji':'App appearance',
  'Systemowy':'System','Ciemny':'Dark','Jasny':'Light','Animacje':'Animations','Wyłącz, aby zużywać jeszcze mniej zasobów':'Turn off to use even fewer resources',
  'Utwórz':'Create',
- 'O aplikacji':'About','Nie znaleziono zbędnych programów':'No unnecessary apps found','Zalecane':'Recommended','Zalecane do usunięcia':'Recommended to remove','Aktualizacja aplikacji':'App update','Sprawdź aktualizacje':'Check for updates','Masz najnowszą wersję':'You have the latest version','Nowa wersja':'New version','Aktualizowanie…':'Updating…','Uruchamianie…':'Restarting…','Aktualizacja już trwa':'An update is already running','Poczekaj, aż skończy się bieżące zadanie':'Wait for the current task to finish','Wydanie nie ma pliku, który można bezpiecznie zainstalować':'The release has no file that can be installed safely','Nie udało się zaktualizować aplikacji':'Could not update the app','Pobrany plik jest uszkodzony':'The downloaded file is damaged','Nie udało się sprawdzić aktualizacji':'Could not check for updates','Sprawdzanie…':'Checking…','Sprawdza, czy jest nowsza wersja Tweakly':'Checks whether a newer Tweakly version exists','Lekki optymalizator Windows · .NET 9 + WebView2':'Lightweight Windows optimizer · .NET 9 + WebView2',
+ 'O aplikacji':'About','Aplikacje':'Apps','Składniki':'Components','Usuń stare składniki Windows (DISM)':'Remove old Windows components (DISM)','Zwalnia miejsce po starych aktualizacjach':'Frees space left by old updates','Autor':'Author','Cześć! Tworzę Tweakly, żeby dbanie o Windows było proste, ładne i bez zbędnych dodatków.':'Hi! I make Tweakly so that taking care of Windows is simple, good-looking and free of clutter.','Podziękowania':'Credits','Pomysł i wykonanie':'Idea and development','G4rnek · pomoc w programowaniu: Claude (AI od Anthropic)':'G4rnek · coding help: Claude (AI by Anthropic)','Inspiracja':'Inspiration','Biblioteki i czcionki':'Libraries and fonts','Nie znaleziono zbędnych programów':'No unnecessary apps found','Zalecane':'Recommended','Zalecane do usunięcia':'Recommended to remove','Aktualizacja aplikacji':'App update','Sprawdź aktualizacje':'Check for updates','Masz najnowszą wersję':'You have the latest version','Nowa wersja':'New version','Aktualizowanie…':'Updating…','Uruchamianie…':'Restarting…','Aktualizacja już trwa':'An update is already running','Poczekaj, aż skończy się bieżące zadanie':'Wait for the current task to finish','Wydanie nie ma pliku, który można bezpiecznie zainstalować':'The release has no file that can be installed safely','Nie udało się zaktualizować aplikacji':'Could not update the app','Pobrany plik jest uszkodzony':'The downloaded file is damaged','Nie udało się sprawdzić aktualizacji':'Could not check for updates','Sprawdzanie…':'Checking…','Sprawdza, czy jest nowsza wersja Tweakly':'Checks whether a newer Tweakly version exists','Lekki optymalizator Windows · .NET 9 + WebView2':'Lightweight Windows optimizer · .NET 9 + WebView2',
  'po restarcie':'after restart','Brak pozycji':'Nothing here','Nie udało się wczytać':'Could not load','Włączono':'Turned on','Wyłączono':'Turned off',
  'Brak programów w autostarcie':'No startup apps','Bieżący użytkownik':'Current user','Wszyscy użytkownicy':'All users','Wszyscy (32-bit)':'All users (32-bit)',
  'Optymalizacja dysków może potrwać kilka minut…':'Optimizing drives may take a few minutes…',
@@ -904,11 +922,16 @@ async function loadApps(){const el=$('#ap-list');skeleton(el,8);busy(1);
   try{appList=await api('apps');renderApps();
     api('appIcons').then(i=>{appIcons=i||{};renderApps();}).catch(()=>{});}
   catch(e){loaded.apps=0;toast(e.message,1);el.innerHTML=`<div class="empty">${tr('Nie udało się wczytać')}</div>`;}finally{busy(0);}}
+/* biblioteki, środowiska i sterowniki, których potrzebują inne programy */
+const COMPONENT=/redistributable|\bruntime\b|microsoft \.net|asp\.net|\bsdk\b|visual c\+\+|targeting pack|apphost|host fx|framework|webview2|gameinput|directx|vulkan|physx|chipset|\bdrivers?\b|sterownik|realtek|nvidia (graphics|hd audio|frameview)|update health|windows app runtime|vclibs|ui\.xaml/i;
+const KINDS=[['all','Wszystkie'],['apps','Aplikacje'],['comp','Składniki']];
+const ofKind=(c,x)=>c==='all'||(c==='junk'?!!x.junk:(!x.junk&&COMPONENT.test(x.name))===(c==='comp'));
+const kindChips=(kinds,cur,list)=>kinds.map(([c,t])=>`<button data-cat="${c}" class="${cur===c?'on':''}">${tr(t)}<span>${list.filter(x=>ofKind(c,x)).length}</span></button>`).join('');
 function appDate(d){return /^\d{8}$/.test(d)?`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)}`:'';}
 function renderApps(){const q=$('#ap-q').value.trim().toLowerCase();
   const found=appList.filter(a=>!q||(a.name+' '+a.publisher).toLowerCase().includes(q));
-  $('#ap-cats').innerHTML=[['all','Wszystkie'],['junk','Zalecane do usunięcia']].map(([c,t])=>`<button data-cat="${c}" class="${appCat===c?'on':''}">${tr(t)}<span>${c==='all'?found.length:found.filter(a=>a.junk).length}</span></button>`).join('');
-  const l=appCat==='junk'?found.filter(a=>a.junk):found;
+  $('#ap-cats').innerHTML=kindChips([...KINDS,['junk','Zalecane do usunięcia']],appCat,found);
+  const l=found.filter(a=>ofKind(appCat,a));
   $('#ap-list').innerHTML=l.map(a=>`<div class="row" style="--i:0">${appIcon(a)}<div class="row-t" title="${esc(a.name)}"><div class="row-n"><span class="nm">${esc(a.name)}</span>${a.junk?`<span class="risk ok">${tr('Zalecane')}</span>`:''}${a.store?`<span class="badge">${tr('Sklep')}</span>`:''}</div><div class="row-d">${esc([a.publisher,a.version,appDate(a.date)].filter(Boolean).join(' · '))}</div></div><span class="sz">${a.size?fb(a.size):'—'}</span><button class="btn" data-un="${esc(a.id)}" ${appBusy?'disabled':''}>${tr('Odinstaluj')}</button></div>`).join('')||`<div class="empty">${tr(appCat==='junk'?'Nie znaleziono zbędnych programów':'Brak programów')}</div>`;}
 $('#ap-q').oninput=renderApps;
 $('#ap-cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b){appCat=b.dataset.cat;renderApps();}};
@@ -1010,20 +1033,22 @@ $('#dh-list').onclick=e=>{const b=e.target.closest('[data-find]');if(b)api('tbwS
 $('#dh-list').onchange=e=>{const i=e.target.closest('[data-tbw]');if(!i)return;const s=tbwSaved(),v=Math.round(+i.value);if(v>0&&v<=100000)s[i.dataset.tbw]=v;else delete s[i.dataset.tbw];
   store.set('tbw',Object.entries(s).map(([k,x])=>k+'='+x).join(';'));renderHealth();};
 /* ── aktualizacje ── */
-let updates=null,updating=false,upIcons={};
+let updates=null,updating=false,upIcons={},upCat='all';
 async function loadUpdates(){const el=$('#up-list');updates=[];loadBtn($('#up-scan'),1);$('#up-all').disabled=true;skeleton(el,6);busy(1);
   try{updates=await api('updates')||[];renderUpdates();
     api('updateIcons').then(i=>{upIcons=i||{};renderUpdates();}).catch(()=>{});}catch(e){updates=null;el.innerHTML=`<div class="empty">${tr('Nie udało się wczytać')}</div>`;toast(e.message,1);}finally{loadBtn($('#up-scan'),0);busy(0);}}
 function renderUpdates(){if(!updates)return;
   const row=x=>`<div class="row">${upIcons[x.id]?`<img class="appic" alt="" src="${esc(upIcons[x.id])}">`:`<div class="avatar" style="border-radius:8px;color:var(--accent)">${svg('package')}</div>`}<div class="row-t" title="${esc(x.name)}"><div class="row-n"><span class="nm">${esc(x.name)}</span></div><div class="row-d">${esc(x.version)} → <b>${esc(x.available)}</b></div></div><button class="btn${x.run?' load':''}" data-up="${esc(x.id)}" ${updating?'disabled':''}><span class="sp"></span>${tr('Aktualizuj')}</button></div>`;
-  $('#up-list').innerHTML=updates.map(row).join('')||`<div class="empty">${tr('Wszystkie programy są aktualne')}</div>`;$('#up-all').disabled=updating||!updates.length;$('#up-scan').disabled=updating;}
+  const shown=updates.filter(x=>ofKind(upCat,x));$('#up-cats').innerHTML=kindChips(KINDS,upCat,updates);
+  $('#up-list').innerHTML=shown.map(row).join('')||`<div class="empty">${tr(updates.length?'Brak programów':'Wszystkie programy są aktualne')}</div>`;$('#up-all').disabled=updating||!shown.length;$('#up-scan').disabled=updating;}
 async function runUpdates(list){if(updating||!list.length)return;
   if(!await ask(`${tr('Aktualizuj')}: ${list.length>1?list.length:list[0].name}`,tr('Programy zostaną zaktualizowane przez winget. Potwierdzając, akceptujesz ich licencje. Zamknij je przed aktualizacją.'),tr('Aktualizuj'),false))return;
   updating=true;busy(1);let ok=0;
   for(const x of list){x.run=1;renderUpdates();try{await api('update',x.id);ok++;updates=updates.filter(y=>y!==x);}catch(e){x.run=0;toast(e.message,1);}}
   updating=false;busy(0);renderUpdates();if(ok)toast(`${tr('Zaktualizowano')}: ${ok}`);}
 $('#up-list').onclick=e=>{const b=e.target.closest('[data-up]');if(b)runUpdates(updates.filter(x=>x.id===b.dataset.up));};
-$('#up-all').onclick=()=>runUpdates([...updates]);
+$('#up-all').onclick=()=>runUpdates((updates||[]).filter(x=>ofKind(upCat,x)));
+$('#up-cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b){upCat=b.dataset.cat;renderUpdates();}};
 $('#up-scan').onclick=loadUpdates;
 
 /* ── łatwa optymalizacja ── */
@@ -1117,7 +1142,7 @@ $('#nt-reset').onclick=async()=>{if(!await ask(tr('Reset sieci'),tr('Własne ust
   const b=$('#nt-reset');b.disabled=true;busy(1);try{toast(await api('netReset'));}catch(x){toast(x.message,1);}finally{b.disabled=false;busy(0);}};
 
 /* ── naprawa Windows ── */
-const RR=[['sfc','Sprawdź pliki systemowe (SFC)','Skanuje i naprawia uszkodzone pliki Windows'],['check','Szybkie sprawdzenie obrazu (DISM)','Trwa chwilę, niczego nie zmienia'],['scan','Dokładne skanowanie obrazu (DISM)','Szuka uszkodzeń, niczego nie zmienia'],['restore','Napraw obraz systemu (DISM)','Pobiera zdrowe pliki z Windows Update. Potem uruchom SFC'],['chkdsk','Sprawdź dysk systemowy (CHKDSK)','Skan dysku bez restartu']];
+const RR=[['sfc','Sprawdź pliki systemowe (SFC)','Skanuje i naprawia uszkodzone pliki Windows'],['check','Szybkie sprawdzenie obrazu (DISM)','Trwa chwilę, niczego nie zmienia'],['scan','Dokładne skanowanie obrazu (DISM)','Szuka uszkodzeń, niczego nie zmienia'],['restore','Napraw obraz systemu (DISM)','Pobiera zdrowe pliki z Windows Update. Potem uruchom SFC'],['chkdsk','Sprawdź dysk systemowy (CHKDSK)','Skan dysku bez restartu'],['cleanup','Usuń stare składniki Windows (DISM)','Zwalnia miejsce po starych aktualizacjach']];
 let rr=null,rrTimer=0;
 function renderRepair(){const run=rr&&rr.running;
   $('#rr-list').innerHTML=RR.map(([id,n,d])=>`<div class="row"><div class="ico">${svg('tool')}</div><div class="row-t" title="${tr(d)}"><div class="row-n"><span class="nm">${tr(n)}</span></div><div class="row-d">${tr(d)}</div></div><button class="btn${run&&rr.tool===id?' load':''}" data-rr="${id}" ${run?'disabled':''}><span class="sp"></span>${tr('Uruchom')}</button></div>`).join('');
@@ -1190,6 +1215,7 @@ async function installSelf(){if(su.state!=='new')return;su={...su,state:'install
   const t=setInterval(async()=>{const n=await api('selfProgress').catch(()=>0);if(su.state==='install'&&n>su.pct){su.pct=n;renderSelf();}},500);
   try{await api('selfInstall');su.pct=100;renderSelf();}catch(e){su={...su,state:'new',pct:0};renderSelf();toast(e.message,1);}
   finally{clearInterval(t);}}
+$('#au-gh').onclick=()=>api('openAuthor').catch(e=>toast(e.message,1));
 $('#su-check').onclick=checkSelf;$('#su-get').onclick=installSelf;$('#su-pill').onclick=installSelf;
 /* ── start ── */
 function greet(name){const h=new Date().getHours();const g=tr(h<5?'Dobranoc':h<12?'Dzień dobry':h<18?'Dzień dobry (popołudnie)':'Dobry wieczór');$('#hello').textContent=name?`${g}, ${name}`:g;}
@@ -1235,11 +1261,11 @@ function Mock(cmd,a){const w=(v,ms=400)=>new Promise(r=>setTimeout(()=>r(v),ms))
   if(cmd==='storeIcons')return w(window.__icons||{});
   if(cmd==='storeInstall')return w(true,500);
   if(cmd==='diskHealth')return w([{name:'Example SSD 1TB',type:'SSD',bus:'NVMe',size:1e12,temp:44,used:4,spare:100,hours:5400,written:3.2e13,read:5.1e13,cycles:820,unsafeShutdowns:12,errors:0,warning:false},{name:'Example HDD 2TB',type:'HDD',bus:'SATA',size:2e12,temp:33,used:null,spare:null,hours:21000,written:null,read:null,cycles:900,unsafeShutdowns:null,errors:null,warning:false}]);
-  if(cmd==='tbwSearch')return w(true,100);
+  if(cmd==='tbwSearch'||cmd==='openAuthor')return w(true,100);
   if(cmd==='checkUpdate')return w({latest:'4.5.0',newer:true},600);
   if(cmd==='selfInstall')return w(true,3000);
   if(cmd==='selfProgress')return w(Math.min(100,(su.pct||0)+17),50);
-  if(cmd==='updates')return w([{id:'a.b',name:'Example Player',version:'1.0',available:'1.2'},{id:'c.d',name:'Sample Notes',version:'3',available:'4'}]);
+  if(cmd==='updates')return w([{id:'a.b',name:'Example Player',version:'1.0',available:'1.2'},{id:'c.d',name:'Sample Notes',version:'3',available:'4'},{id:'e.f',name:'Example Visual C++ Redistributable',version:'14.1',available:'14.2'}]);
   if(cmd==='update')return w(true);
   if(cmd==='removeStartup'||cmd==='pointDelete')return w(true);
   if(cmd==='pointCreate')return w('Utworzono punkt przywracania');

@@ -21,6 +21,12 @@ public static class Web
         }
     }
 
+    public static bool OpenAuthor()
+    {
+        Open("https://github.com/G4rnek");
+        return true;
+    }
+
     internal static void ThroughDesktop(string url)
     {
         // ShellWindows -> okno pulpitu -> Document.Application.ShellExecute

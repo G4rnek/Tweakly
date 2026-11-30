@@ -104,6 +104,7 @@ public static class Repair
         ["scan"] = ("Dism.exe", "/Online /Cleanup-Image /ScanHealth"),
         ["restore"] = ("Dism.exe", "/Online /Cleanup-Image /RestoreHealth"),
         ["chkdsk"] = ("chkdsk.exe", "%SystemDrive% /scan"),
+        ["cleanup"] = ("Dism.exe", "/Online /Cleanup-Image /StartComponentCleanup"),
     };
 
     static readonly object Gate = new();
