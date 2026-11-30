@@ -14,12 +14,22 @@ namespace Tweakly;
 
 public static class Program
 {
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern IntPtr GetCurrentProcess();
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern bool TerminateProcess(IntPtr process, uint code);
+
+    /// <summary>
+    /// Kończy proces od razu. Zwykłe zamykanie .NET w jednoplikowej aplikacji WPF potrafi się wysypać
+    /// (DllNotFoundException przy zwalnianiu bibliotek C++). Ustawienia są już wtedy zapisane.
+    /// </summary>
+    public static void Quit() => TerminateProcess(GetCurrentProcess(), 0);
+
     [STAThread]
     public static void Main()
     {
         var app = new Application { ShutdownMode = ShutdownMode.OnMainWindowClose };
         SelfUpdate.CleanUp();
         app.Run(new MainWindow());
+        Quit();
     }
 }
 

@@ -149,7 +149,7 @@ public static class SelfUpdate
             File.Move(old, exe, true);
             throw;
         }
-        new Thread(() => { Thread.Sleep(700); Environment.Exit(0); }).Start();
+        new Thread(() => { Thread.Sleep(700); Program.Quit(); }).Start();
     }
 
     /// <summary>Po aktualizacji usuwa poprzedni plik (stary proces może jeszcze chwilę działać).</summary>
