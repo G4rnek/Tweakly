@@ -33,7 +33,7 @@ If Windows SmartScreen appears, click **More info → Run anyway**. The app is n
 | **Drives** | Temperature, power-on hours, wear and data written (TBW) |
 | **Network** | Internet speed test (Cloudflare servers), ping test, DNS presets, network reset |
 | **Windows repair** | SFC, DISM and CHKDSK |
-| **Restore** | Create, list and delete system restore points |
+| **Restore** | Create, list and delete system restore points, daily or weekly automatic points |
 
 Every cleanup category and tweak has a risk label: green (safe), yellow (caution) or red (risky).
 Dark and light theme, English and Polish, collapsible menu groups.

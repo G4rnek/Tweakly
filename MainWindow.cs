@@ -252,7 +252,7 @@ public static class Api
     // zadania zmieniające system; w ich trakcie aplikacja nie może się zrestartować
     static readonly HashSet<string> Long =
         ["clean", "binEmpty", "action", "setTweak", "setStartup", "removeStartup", "setDns", "netReset", "storeInstall",
-         "update", "uninstall", "removeLeftovers", "pointCreate", "pointDelete"];
+         "update", "uninstall", "removeLeftovers", "pointCreate", "pointDelete", "autoPointsSet", "winPoints"];
     static int working;
     public static int Working => Volatile.Read(ref working);
 
@@ -296,6 +296,9 @@ public static class Api
         "updateIcons" => Updates.Icons(),
         "update" => Updates.Upgrade(a.GetString()!),
         "pointCreate" => RestorePoints.Create(a.GetString()),
+        "autoPoints" => RestorePoints.Auto(),
+        "autoPointsSet" => RestorePoints.SetAuto(a.GetString()!),
+        "winPoints" => RestorePoints.SetWindows(a.GetBoolean()),
         "pointDelete" => RestorePoints.Delete(a.GetInt32()),
         "removeStartup" => Startup.Remove(a.GetString()!),
         "bin" => Cleaner.Bin(),

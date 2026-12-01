@@ -285,6 +285,13 @@ body{padding-top:36px}
 .ring.wait svg{animation:spin 1.1s linear infinite}.ring.wait circle.val{stroke:var(--accent);stroke-dashoffset:245}
 @keyframes spin{from{transform:rotate(-90deg)}to{transform:rotate(270deg)}}
 .hl-item .shim{flex:none;width:60%;height:10px;margin:8px 0}
+nav .pill{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 24%,var(--hover)),var(--hover) 75%)!important}
+nav .pill::before{content:'';position:absolute;left:0;top:22%;bottom:22%;width:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+/* wczytywanie list: szkielet o układzie kafelka */
+.row.sk{pointer-events:none}.row.sk .sq{width:34px;height:34px;border-radius:9px;flex:none}.row.sk .bt{width:64px;height:28px;border-radius:8px;flex:none}
+.row.sk .row-t .shim{display:block;max-width:100%}
+.tile.sk{pointer-events:none;cursor:default}.tile.sk .sq{width:34px;height:34px;border-radius:9px;flex:none}.tile.sk .ti .shim{display:block}
+#rs-auto{margin-bottom:12px}#rs-auto .row-d{white-space:normal}
 .wbtns{display:flex;gap:2px;app-region:no-drag;-webkit-app-region:no-drag}
 .wbtns button{width:42px;height:28px;border-radius:7px;display:grid;place-items:center;transition:filter .15s,transform .12s}
 .wbtns button:active{transform:scale(.9)}
@@ -539,6 +546,12 @@ nav{margin-top:8px}
     <div class="newpt"><input class="search" id="rp-name" maxlength="60" autocomplete="off">
       <button class="btn pri" id="rp-new"><span class="sp"></span><svg class="ic" viewBox="0 0 24 24" data-i="shield"></svg>Utwórz punkt</button>
       <button class="btn" id="rp-sys">Przywróć system…</button></div>
+    <div class="list" id="rs-auto">
+      <div class="row"><div class="row-t"><div class="row-n">Automatyczne punkty</div><div class="row-d" id="rs-info">Sprawdzanie…</div></div>
+        <div class="seg" id="rs-seg"><div class="knob"></div><button data-f="off">Wyłączone</button><button data-f="daily">Codziennie</button><button data-f="weekly">Co tydzień</button></div></div>
+      <div class="row" id="rs-winrow" hidden><div class="row-t"><div class="row-n">Zaplanowane punkty Windows</div><div class="row-d">Wbudowane zadanie Windows, które samo tworzy punkty przywracania</div></div>
+        <label class="sw"><input type="checkbox" id="rs-win"><span></span></label></div>
+    </div>
     <div class="list" id="rp-list"></div>
   </section>
 
@@ -613,7 +626,7 @@ nav{margin-top:8px}
         <label class="sw"><input type="checkbox" id="anim-sw" checked><span></span></label></div>
     </div>
     <div class="sec">O aplikacji</div>
-    <div class="list"><div class="row"><div class="row-t"><div class="row-n">Tweakly 4.6.1</div><div class="row-d">Lekki optymalizator Windows · .NET 9 + WebView2</div></div></div>
+    <div class="list"><div class="row"><div class="row-t"><div class="row-n">Tweakly 4.7.0</div><div class="row-d">Lekki optymalizator Windows · .NET 9 + WebView2</div></div></div>
       <div class="row"><div class="row-t"><div class="row-n">Aktualizacja aplikacji</div><div class="row-d" id="su-info"></div></div>
         <div class="row-btns"><button class="btn pri" id="su-get" hidden>Aktualizuj</button><button class="btn" id="su-check"><span class="sp"></span>Sprawdź aktualizacje</button></div></div></div>
     <div class="sec">Autor</div>
@@ -713,7 +726,7 @@ const EN={
  'Wygląd i bezpieczeństwo aplikacji.':'Appearance and safety.','Język':'Language','Język aplikacji':'App language','Motyw':'Theme','Wygląd aplikacji':'App appearance',
  'Systemowy':'System','Ciemny':'Dark','Jasny':'Light','Animacje':'Animations','Wyłącz, aby zużywać jeszcze mniej zasobów':'Turn off to use even fewer resources',
  'Utwórz':'Create',
- 'O aplikacji':'About','Dysk':'Drive','Zdrowie komputera':'PC health','Prosta ocena Tweakly z kilku sprawdzeń':'A simple Tweakly score based on a few checks','Nie udało się sprawdzić':'Could not check','wolne':'free','zużycie':'wear','Mało miejsca na dysku Windows':'Low space on the Windows drive','Dysk wymaga uwagi':'A drive needs attention','Dużo programów w autostarcie':'Many startup programs','Dużo plików tymczasowych':'Many temporary files','Brak punktu przywracania':'No restore point','Windows czeka na restart':'Windows is waiting for a restart','Wysokie temperatury':'High temperatures','Dobrze':'Good','Można poprawić':'Could be better','Wymaga uwagi':'Needs attention','Nie znaleziono problemów':'No problems found','Prędkość internetu':'Internet speed','↓ Pobieranie':'↓ Download','↑ Wysyłanie':'↑ Upload','Sprawdź prędkość':'Run speed test','Serwery Cloudflare zobaczą Twój adres IP. Test zużywa do 400 MB danych.':'Cloudflare servers will see your IP address. The test uses up to 400 MB of data.','Trwa test…':'Testing…','wysyłanie':'upload','pobieranie':'download','Test się nie udał. Sprawdź połączenie i spróbuj za chwilę.':'The test failed. Check your connection and try again shortly.','Aplikacje':'Apps','Składniki':'Components','Usuń stare składniki Windows (DISM)':'Remove old Windows components (DISM)','Zwalnia miejsce po starych aktualizacjach':'Frees space left by old updates','Autor':'Author','Cześć! Tworzę Tweakly, żeby dbanie o Windows było proste, ładne i bez zbędnych dodatków.':'Hi! I make Tweakly so that taking care of Windows is simple, good-looking and free of clutter.','Podziękowania':'Credits','Pomysł i wykonanie':'Idea and development','G4rnek · pomoc w programowaniu: Claude (AI od Anthropic)':'G4rnek · coding help: Claude (AI by Anthropic)','Inspiracja':'Inspiration','Biblioteki i czcionki':'Libraries and fonts','Nie znaleziono zbędnych programów':'No unnecessary apps found','Zalecane':'Recommended','Zalecane do usunięcia':'Recommended to remove','Aktualizacja aplikacji':'App update','Sprawdź aktualizacje':'Check for updates','Masz najnowszą wersję':'You have the latest version','Nowa wersja':'New version','Aktualizowanie…':'Updating…','Uruchamianie…':'Restarting…','Aktualizacja już trwa':'An update is already running','Poczekaj, aż skończy się bieżące zadanie':'Wait for the current task to finish','Wydanie nie ma pliku, który można bezpiecznie zainstalować':'The release has no file that can be installed safely','Nie udało się zaktualizować aplikacji':'Could not update the app','Pobrany plik jest uszkodzony':'The downloaded file is damaged','Nie udało się sprawdzić aktualizacji':'Could not check for updates','Sprawdzanie…':'Checking…','Sprawdza, czy jest nowsza wersja Tweakly':'Checks whether a newer Tweakly version exists','Lekki optymalizator Windows · .NET 9 + WebView2':'Lightweight Windows optimizer · .NET 9 + WebView2',
+ 'O aplikacji':'About','Automatyczne punkty':'Automatic restore points','Wyłączone':'Off','Codziennie':'Daily','Co tydzień':'Weekly','Zaplanowane punkty Windows':'Windows scheduled restore points','Wbudowane zadanie Windows, które samo tworzy punkty przywracania':'Built-in Windows task that creates restore points on its own','Tweakly nie tworzy punktów samo':'Tweakly does not create points on its own','Punkt codziennie o 12:00, także gdy Tweakly jest zamknięta':'A point every day at 12:00, even when Tweakly is closed','Punkt w każdy poniedziałek o 12:00, także gdy Tweakly jest zamknięta':'A point every Monday at 12:00, even when Tweakly is closed','ochrona systemu jest wyłączona':'system protection is off','Wyłączyć zaplanowane punkty Windows?':'Turn off Windows scheduled restore points?','Windows przestanie sam tworzyć punkty według harmonogramu. Możesz to później włączyć z powrotem.':'Windows will stop creating points on a schedule. You can turn it back on later.','Wyłącz':'Turn off','Zapisano':'Saved','Nie udało się zmienić harmonogramu':'Could not change the schedule','Dysk':'Drive','Zdrowie komputera':'PC health','Prosta ocena Tweakly z kilku sprawdzeń':'A simple Tweakly score based on a few checks','Nie udało się sprawdzić':'Could not check','wolne':'free','zużycie':'wear','Mało miejsca na dysku Windows':'Low space on the Windows drive','Dysk wymaga uwagi':'A drive needs attention','Dużo programów w autostarcie':'Many startup programs','Dużo plików tymczasowych':'Many temporary files','Brak punktu przywracania':'No restore point','Windows czeka na restart':'Windows is waiting for a restart','Wysokie temperatury':'High temperatures','Dobrze':'Good','Można poprawić':'Could be better','Wymaga uwagi':'Needs attention','Nie znaleziono problemów':'No problems found','Prędkość internetu':'Internet speed','↓ Pobieranie':'↓ Download','↑ Wysyłanie':'↑ Upload','Sprawdź prędkość':'Run speed test','Serwery Cloudflare zobaczą Twój adres IP. Test zużywa do 400 MB danych.':'Cloudflare servers will see your IP address. The test uses up to 400 MB of data.','Trwa test…':'Testing…','wysyłanie':'upload','pobieranie':'download','Test się nie udał. Sprawdź połączenie i spróbuj za chwilę.':'The test failed. Check your connection and try again shortly.','Aplikacje':'Apps','Składniki':'Components','Usuń stare składniki Windows (DISM)':'Remove old Windows components (DISM)','Zwalnia miejsce po starych aktualizacjach':'Frees space left by old updates','Autor':'Author','Cześć! Tworzę Tweakly, żeby dbanie o Windows było proste, ładne i bez zbędnych dodatków.':'Hi! I make Tweakly so that taking care of Windows is simple, good-looking and free of clutter.','Podziękowania':'Credits','Pomysł i wykonanie':'Idea and development','G4rnek · pomoc w programowaniu: Claude (AI od Anthropic)':'G4rnek · coding help: Claude (AI by Anthropic)','Inspiracja':'Inspiration','Biblioteki i czcionki':'Libraries and fonts','Nie znaleziono zbędnych programów':'No unnecessary apps found','Zalecane':'Recommended','Zalecane do usunięcia':'Recommended to remove','Aktualizacja aplikacji':'App update','Sprawdź aktualizacje':'Check for updates','Masz najnowszą wersję':'You have the latest version','Nowa wersja':'New version','Aktualizowanie…':'Updating…','Uruchamianie…':'Restarting…','Aktualizacja już trwa':'An update is already running','Poczekaj, aż skończy się bieżące zadanie':'Wait for the current task to finish','Wydanie nie ma pliku, który można bezpiecznie zainstalować':'The release has no file that can be installed safely','Nie udało się zaktualizować aplikacji':'Could not update the app','Pobrany plik jest uszkodzony':'The downloaded file is damaged','Nie udało się sprawdzić aktualizacji':'Could not check for updates','Sprawdzanie…':'Checking…','Sprawdza, czy jest nowsza wersja Tweakly':'Checks whether a newer Tweakly version exists','Lekki optymalizator Windows · .NET 9 + WebView2':'Lightweight Windows optimizer · .NET 9 + WebView2',
  'po restarcie':'after restart','Brak pozycji':'Nothing here','Nie udało się wczytać':'Could not load','Włączono':'Turned on','Wyłączono':'Turned off',
  'Brak programów w autostarcie':'No startup apps','Bieżący użytkownik':'Current user','Wszyscy użytkownicy':'All users','Wszyscy (32-bit)':'All users (32-bit)',
  'Optymalizacja dysków może potrwać kilka minut…':'Optimizing drives may take a few minutes…',
@@ -885,7 +898,17 @@ const nav=$('#nav');{let g='';PAGES.forEach(([id,t,i])=>{
   if(id==='settings')g='';
   groupOf[id]=g;const b=document.createElement('button');b.dataset.p=id;b.innerHTML=svg(i)+`<span>${tr(t)}</span>`;b.onclick=()=>go(id);nav.appendChild(b);});}
 const closed=new Set();
-function movePill(){const b=$(`#nav button[data-p="${cur}"]`),p=$('#pill');p.style.opacity=b&&!b.hidden?1:0;if(b&&!b.hidden)p.style.transform=`translateY(${b.offsetTop}px)`;}
+let pillY=null,pillAnim=null;
+function movePill(){const b=$(`#nav button[data-p="${cur}"]`),p=$('#pill'),show=b&&!b.hidden;p.style.opacity=show?1:0;if(!show){pillY=null;return;}
+  const y=b.offsetTop,from=pillY;pillY=y;p.style.transform=`translateY(${y}px)`;
+  if(from===null||from===y||!anim||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const h=b.offsetHeight,far=Math.abs(y-from);if(pillAnim)pillAnim.cancel();
+  // najpierw rozciągnięcie w stronę celu, potem dociągnięcie i lekkie sprężyste dobicie
+  pillAnim=p.animate([{transform:`translateY(${from}px)`,height:h+'px'},
+    {transform:`translateY(${Math.min(from,y)+far*(y>from?.12:.08)}px)`,height:h+far*.8+'px',offset:.38},
+    {transform:`translateY(${y+(y>from?2:-2)}px)`,height:h-3+'px',offset:.78},
+    {transform:`translateY(${y}px)`,height:h+'px'}],{duration:460,easing:'cubic-bezier(.4,0,.2,1)'});
+  b.querySelector('svg').animate([{transform:'scale(1)'},{transform:'scale(1.35) rotate(-10deg)'},{transform:'scale(1)'}],{duration:420,delay:180,easing:'ease-out'});}
 function drawGroups(){$$('#nav [data-p]').forEach(b=>b.hidden=closed.has(groupOf[b.dataset.p]));$$('#nav .ngrp').forEach(h=>{h.classList.toggle('closed',closed.has(h.dataset.g));h.setAttribute('aria-expanded',!closed.has(h.dataset.g));});movePill();}
 function toggleGroup(g){closed.has(g)?closed.delete(g):closed.add(g);store.set('navc',[...closed].join(','));drawGroups();}
 const loaded={};
@@ -896,14 +919,16 @@ function go(p){if(!document.getElementById('p-'+p))return;cur=p;
   $$('.page').forEach(x=>x.classList.remove('show'));const pg=document.getElementById('p-'+p);void pg.offsetWidth;pg.classList.add('show');$('#main').scrollTop=0;
   if(!loaded[p]){loaded[p]=1;({clean:scan,perf:()=>tweaksPage('perf'),privacy:()=>tweaksPage('privacy'),services:()=>tweaksPage('services'),apps:loadApps}[p]||(()=>{}))();}
   if(p==='startup'){loaded.startup=1;startup();}
-  if(p==='restore')loadPoints();
+  if(p==='restore'){loadPoints();loadAuto();}
   if(p==='install'&&!shop)loadShop();
   if(p==='net')loadNet();
   if(p==='repair'){renderRepair();pollRepair();}
   if(p==='easy')renderEasy();
   if(p==='disks')loadDisks();
   if(p==='upd'&&!updates)loadUpdates();
-  if(p==='settings')segKnob();}
+  if(p==='settings')segKnob();
+  // przy każdym wejściu na zakładkę kafelki wjeżdżają od nowa
+  const l=LISTS[p]&&$(LISTS[p]);if(l&&l.children.length&&!l.querySelector('.sk')){l._key=null;stagger(l,p==='apps'?appCat:p==='upd'?upCat:p==='install'?shopCat:'list');}}
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 
 /* ── toast ── */
@@ -913,9 +938,16 @@ function loadBtn(b,on){if(!b)return;b.classList.toggle('load',on);b.disabled=on;
 
 /* ── czyszczenie ── */
 let scanData=[];const picked=new Set();let pickInit=false;
-function skeleton(el,n){const h=Array.from({length:n},(_,i)=>`<div class="row" style="--i:${i}"><div class="row-t"><div class="shim" style="width:${140+i*17%90}px"></div><div class="shim" style="width:${180+i*31%100}px;margin-top:8px;height:10px"></div></div><span class="shim"></span></div>`).join('');
-  el.innerHTML=el.classList.contains('groups')?`<div class="duo">${h}</div>`:h;}
-
+/* kafelki wjeżdżają po kolei; ponowne rysowanie (np. po doczytaniu ikon) nie zaczyna animacji od nowa */
+function stagger(el,key){const now=performance.now();if(el._key!==key){el._key=key;el._t=now;}
+  const age=now-el._t;if(age>1100)return;
+  el.querySelectorAll('.row,.tile,.sec,.empty').forEach((c,i)=>{c.style.animation='rise .5s var(--ease) both';c.style.animationDelay=Math.min(i,13)*45-age+'ms';});}
+const LISTS={startup:'#st-list',apps:'#ap-list',install:'#in-list',upd:'#up-list',restore:'#rp-list'};
+function skeleton(el,n){const bar=(w,h,top)=>`<span class="shim" style="width:${w}px;height:${h}px;margin-top:${top}px"></span>`;
+  if(el.id==='in-list')el.innerHTML=`<div class="tiles">${Array.from({length:n},(_,i)=>`<div class="tile sk"><span class="shim sq"></span><div class="ti">${bar(100+i*23%70,12,0)}${bar(150+i*37%80,9,8)}</div></div>`).join('')}</div>`;
+  else{const h=Array.from({length:n},(_,i)=>`<div class="row sk"><span class="shim sq"></span><div class="row-t">${bar(120+i*29%100,12,0)}${bar(170+i*41%110,9,8)}</div><span class="shim bt"></span></div>`).join('');
+    el.innerHTML=el.classList.contains('groups')?`<div class="duo">${h}</div>`:h;}
+  el._key=null;stagger(el,'sk');}
 /* dwie kolumny, każda to lista sekcji [tytuł, identyfikatory]; ostatnia sekcja zbiera resztę */
 const CATS={
  clean:[[['System',['usertemp','wintemp','wu','logs','dumps']]],[['Pamięć podręczna i Kosz',['thumbs','dx','chrome','edge','recycle']]]],
@@ -971,7 +1003,7 @@ function renderStartup(l){const el=$('#st-list');
   if(!l.length){el.innerHTML=`<div class="empty">${tr('Brak programów w autostarcie')}</div>`;return;}
   // najpierw włączone, potem wyłączone; w obu grupach alfabetycznie
   const row=x=>`<div class="row">${stIcons[x.id]?`<img class="appic" alt="" src="${esc(stIcons[x.id])}">`:`<div class="avatar" style="border-radius:8px">${esc((x.name.trim()[0]||'?').toUpperCase())}</div>`}<div class="row-t" title="${esc(x.cmd)}"><div class="row-n"><span class="nm">${esc(x.name)}</span>${x.missing?`<span class="badge bad">${tr('brak pliku')}</span>`:''}</div><div class="row-d">${tr(ST_KIND[x.kind]||'Rejestr')} · ${tr(x.scope)}</div></div>${x.kind==='store'?'<span class="rm-gap"></span>':`<button class="rm" data-rm="${esc(x.id)}" data-name="${esc(x.name)}" title="${tr('Usuń z autostartu')}">${svg('trash')}</button>`}<label class="sw"><input type="checkbox" data-id="${esc(x.id)}" ${x.on?'checked':''}><span></span></label></div>`;
-  el.innerHTML=[...l].sort((a,b)=>(b.on-a.on)||a.name.localeCompare(b.name)).map(row).join('');
+  el.innerHTML=[...l].sort((a,b)=>(b.on-a.on)||a.name.localeCompare(b.name)).map(row).join('');stagger(el,'list');
   el.querySelectorAll('input').forEach(c=>c.onchange=()=>toggle(c,'setStartup',v=>{const x=l.find(x=>x.id===c.dataset.id);if(x)x.on=v;}));}
 $('#st-list').addEventListener('click',async e=>{const b=e.target.closest('[data-rm]');if(!b)return;
   if(!await ask(`${tr('Usuń z autostartu')}: ${b.dataset.name}`,tr('Wpis zniknie z autostartu. Program zostanie na dysku.'),tr('Usuń'),false))return;
@@ -997,7 +1029,7 @@ function renderApps(){const q=$('#ap-q').value.trim().toLowerCase();
   const found=appList.filter(a=>!q||(a.name+' '+a.publisher).toLowerCase().includes(q));
   $('#ap-cats').innerHTML=kindChips([...KINDS,['junk','Zalecane do usunięcia']],appCat,found);
   const l=found.filter(a=>ofKind(appCat,a));
-  $('#ap-list').innerHTML=l.map(a=>`<div class="row" style="--i:0">${appIcon(a)}<div class="row-t" title="${esc(a.name)}"><div class="row-n"><span class="nm">${esc(a.name)}</span>${a.junk?`<span class="risk ok">${tr('Zalecane')}</span>`:''}${a.store?`<span class="badge">${tr('Sklep')}</span>`:''}</div><div class="row-d">${esc([a.publisher,a.version,appDate(a.date)].filter(Boolean).join(' · '))}</div></div><span class="sz">${a.size?fb(a.size):'—'}</span><button class="btn" data-un="${esc(a.id)}" ${appBusy?'disabled':''}>${tr('Odinstaluj')}</button></div>`).join('')||`<div class="empty">${tr(appCat==='junk'?'Nie znaleziono zbędnych programów':'Brak programów')}</div>`;}
+  $('#ap-list').innerHTML=l.map(a=>`<div class="row" style="--i:0">${appIcon(a)}<div class="row-t" title="${esc(a.name)}"><div class="row-n"><span class="nm">${esc(a.name)}</span>${a.junk?`<span class="risk ok">${tr('Zalecane')}</span>`:''}${a.store?`<span class="badge">${tr('Sklep')}</span>`:''}</div><div class="row-d">${esc([a.publisher,a.version,appDate(a.date)].filter(Boolean).join(' · '))}</div></div><span class="sz">${a.size?fb(a.size):'—'}</span><button class="btn" data-un="${esc(a.id)}" ${appBusy?'disabled':''}>${tr('Odinstaluj')}</button></div>`).join('')||`<div class="empty">${tr(appCat==='junk'?'Nie znaleziono zbędnych programów':'Brak programów')}</div>`;stagger($('#ap-list'),appCat);}
 $('#ap-q').oninput=renderApps;
 $('#ap-cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b){appCat=b.dataset.cat;renderApps();}};
 function ask(title,text,yes,restore){return new Promise(res=>{$('#md-t').textContent=title;$('#md-p').textContent=text;$('#md-yes').textContent=yes;$('#md-rl').hidden=!restore;$('#md').hidden=false;$('#md-no').focus();
@@ -1061,7 +1093,7 @@ async function loadPoints(){const el=$('#rp-list');if(!points)skeleton(el,5);bus
   try{points=await api('points')||[];renderPoints();}
   catch(e){points=null;toast(e.message,1);el.innerHTML=`<div class="empty">${tr('Nie udało się wczytać')}</div>`;}finally{busy(0);}}
 function renderPoints(){if(!points)return;
-  $('#rp-list').innerHTML=points.map(p=>`<div class="row"><div class="avatar" style="border-radius:8px">${svg('history')}</div><div class="row-t"><div class="row-n">${esc(p.name)}</div><div class="row-d">${p.time?new Date(p.time).toLocaleString(lang==='pl'?'pl-PL':'en-US',{dateStyle:'medium',timeStyle:'short'}):'—'} · #${p.id}</div></div><button class="rm" data-pt="${p.id}" title="${tr('Usuń')}">${svg('trash')}</button></div>`).join('')||`<div class="empty">${tr('Brak punktów przywracania')}</div>`;}
+  $('#rp-list').innerHTML=points.map(p=>`<div class="row"><div class="avatar" style="border-radius:8px">${svg('history')}</div><div class="row-t"><div class="row-n">${esc(p.name)}</div><div class="row-d">${p.time?new Date(p.time).toLocaleString(lang==='pl'?'pl-PL':'en-US',{dateStyle:'medium',timeStyle:'short'}):'—'} · #${p.id}</div></div><button class="rm" data-pt="${p.id}" title="${tr('Usuń')}">${svg('trash')}</button></div>`).join('')||`<div class="empty">${tr('Brak punktów przywracania')}</div>`;stagger($('#rp-list'),'list');}
 $('#rp-new').onclick=async()=>{const b=$('#rp-new');loadBtn(b,1);busy(1);toast('Tworzenie punktu może chwilę potrwać…');
   try{toast(await api('pointCreate',$('#rp-name').value));$('#rp-name').value='';await loadPoints();}
   catch(e){toast(e.message,1);}finally{loadBtn(b,0);busy(0);}};
@@ -1071,6 +1103,19 @@ $('#rp-list').onclick=async e=>{const b=e.target.closest('[data-pt]');if(!b||b.d
   const from=b.closest('.row').getBoundingClientRect();b.disabled=true;busy(1);
   try{await api('pointDelete',p.id);flyAll([{rect:from}]);toast('Usunięto punkt przywracania');await loadPoints();}
   catch(err){b.disabled=false;toast(err.message,1);}finally{busy(0);}};
+
+let auto=null,autoBusy=false;
+function renderAuto(){const a=auto;
+  $('#rs-info').textContent=tr(!a?'Sprawdzanie…':a.auto==='off'?'Tweakly nie tworzy punktów samo':a.auto==='daily'?'Punkt codziennie o 12:00, także gdy Tweakly jest zamknięta':'Punkt w każdy poniedziałek o 12:00, także gdy Tweakly jest zamknięta')+(a&&!a.protection?` · ${tr('ochrona systemu jest wyłączona')}`:'');
+  $$('#rs-seg button').forEach(b=>{b.classList.toggle('on',!!a&&b.dataset.f===a.auto);b.disabled=!a||autoBusy;});
+  $('#rs-winrow').hidden=!a||a.windows==null;const w=$('#rs-win');w.checked=!!(a&&a.windows);w.disabled=autoBusy;segKnob();}
+async function loadAuto(){try{auto=await api('autoPoints');renderAuto();}catch(e){$('#rs-info').textContent=tr('Nie udało się wczytać');}}
+async function setAuto(cmd,value){if(autoBusy)return;autoBusy=true;renderAuto();busy(1);
+  try{auto=await api(cmd,value);toast('Zapisano');}catch(e){toast(e.message,1);}autoBusy=false;busy(0);renderAuto();}
+$('#rs-seg').onclick=e=>{const b=e.target.closest('[data-f]');if(b&&!b.disabled&&b.dataset.f!==auto.auto)setAuto('autoPointsSet',b.dataset.f);};
+$('#rs-win').onchange=async e=>{const on=e.target.checked;
+  if(!on&&!await ask(tr('Wyłączyć zaplanowane punkty Windows?'),tr('Windows przestanie sam tworzyć punkty według harmonogramu. Możesz to później włączyć z powrotem.'),tr('Wyłącz'),false)){renderAuto();return;}
+  setAuto('winPoints',on);};
 
 /* ── dyski ── */
 let health=null;
@@ -1105,7 +1150,7 @@ async function loadUpdates(){const el=$('#up-list');updates=[];loadBtn($('#up-sc
 function renderUpdates(){if(!updates)return;
   const row=x=>`<div class="row">${upIcons[x.id]?`<img class="appic" alt="" src="${esc(upIcons[x.id])}">`:`<div class="avatar" style="border-radius:8px;color:var(--accent)">${svg('package')}</div>`}<div class="row-t" title="${esc(x.name)}"><div class="row-n"><span class="nm">${esc(x.name)}</span></div><div class="row-d">${esc(x.version)} → <b>${esc(x.available)}</b></div></div><button class="btn${x.run?' load':''}" data-up="${esc(x.id)}" ${updating?'disabled':''}><span class="sp"></span>${tr('Aktualizuj')}</button></div>`;
   const shown=updates.filter(x=>ofKind(upCat,x));$('#up-cats').innerHTML=kindChips(KINDS,upCat,updates);
-  $('#up-list').innerHTML=shown.map(row).join('')||`<div class="empty">${tr(updates.length?'Brak programów':'Wszystkie programy są aktualne')}</div>`;$('#up-all').disabled=updating||!shown.length;$('#up-scan').disabled=updating;}
+  $('#up-list').innerHTML=shown.map(row).join('')||`<div class="empty">${tr(updates.length?'Brak programów':'Wszystkie programy są aktualne')}</div>`;stagger($('#up-list'),upCat);$('#up-all').disabled=updating||!shown.length;$('#up-scan').disabled=updating;}
 async function runUpdates(list){if(updating||!list.length)return;
   if(!await ask(`${tr('Aktualizuj')}: ${list.length>1?list.length:list[0].name}`,tr('Programy zostaną zaktualizowane przez winget. Potwierdzając, akceptujesz ich licencje. Zamknij je przed aktualizacją.'),tr('Aktualizuj'),false))return;
   updating=true;busy(1);let ok=0;
@@ -1233,7 +1278,7 @@ function renderShop(){if(!shop)return;const q=$('#in-q').value.trim().toLowerCas
   $('#in-cats').innerHTML=[['all','Wszystkie'],...SHOPCATS].map(([c,t])=>`<button data-cat="${c}" class="${shopCat===c?'on':''}">${tr(t)}<span>${c==='all'?found.length:found.filter(x=>x.category===c).length}</span></button>`).join('');
   const tile=x=>{const run=shopRun.has(x.id),on=shopPick.has(x.id)&&!x.installed;return`<label class="tile${x.installed?' done':''}${on?' on':''}">${x.installed?'':`<input type="checkbox" data-app="${esc(x.id)}" ${on?'checked':''} ${shopBusy?'disabled':''}>`}${shopIcons[x.id]?`<img alt="" src="${esc(shopIcons[x.id])}">`:`<div class="letter">${esc(x.name[0])}</div>`}<div class="ti"><b>${esc(x.name)}</b><span>${x.installed?tr('zainstalowane'):esc(tr(SHOPDESC[x.id]||''))}</span></div><i class="pick${run?' run':''}">${run?'':x.installed||on?'✓':'+'}</i></label>`;};
   const html=SHOPCATS.filter(([c])=>shopCat==='all'||shopCat===c).map(([c,t])=>{const l=found.filter(x=>x.category===c);return l.length?`<div class="sec">${tr(t)}</div><div class="tiles">${l.map(tile).join('')}</div>`:'';}).join('');
-  $('#in-list').innerHTML=html||`<div class="empty">${tr('Brak programów')}</div>`;shopButton();}
+  $('#in-list').innerHTML=html||`<div class="empty">${tr('Brak programów')}</div>`;stagger($('#in-list'),shopCat);shopButton();}
 function shopButton(){$('#in-go').disabled=shopBusy||!shopPick.size;$('#in-count').textContent=tr('Zainstaluj zaznaczone')+(shopPick.size?` (${shopPick.size})`:'');}
 $('#in-q').oninput=renderShop;
 $('#in-cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b){shopCat=b.dataset.cat;renderShop();}};
@@ -1340,7 +1385,7 @@ function applyLang(){document.documentElement.lang=lang;
   PAGES.forEach(([id,t])=>$(`#nav button[data-p="${id}"] span`).textContent=tr(t));
   Object.values(GROUPS).forEach(([g,t])=>$(`#nav [data-g="${g}"] span`).textContent=tr(t));renderLegends();
   $$('#lang-seg button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));segKnob();
-  greet(info&&info.user);binText();$('#rp-name').placeholder=tr('Nazwa punktu (opcjonalnie)');renderPoints();renderHealth();renderShop();shopButton();$('#in-q').placeholder=tr('Szukaj programu…');renderNet();renderRepair();renderEasy();renderUpdates();renderSelf();hlKey='';renderHealthScore();renderSpeed();$('#ap-q').placeholder=tr('Szukaj programu…');}
+  greet(info&&info.user);binText();$('#rp-name').placeholder=tr('Nazwa punktu (opcjonalnie)');renderPoints();renderAuto();renderHealth();renderShop();shopButton();$('#in-q').placeholder=tr('Szukaj programu…');renderNet();renderRepair();renderEasy();renderUpdates();renderSelf();hlKey='';renderHealthScore();renderSpeed();$('#ap-q').placeholder=tr('Szukaj programu…');}
 function setLang(l){if(l===lang)return;lang=l;store.set('lang',l);formats();applyLang();
   // przerysuj to, co powstało w JS
   $('#temps').dataset.k='';$('#temps').innerHTML='';if(lastStats)onStats(lastStats);renderHelp();
@@ -1374,6 +1419,9 @@ function Mock(cmd,a){const w=(v,ms=400)=>new Promise(r=>setTimeout(()=>r(v),ms))
   if(cmd==='health')return w({items:[{id:'startup',penalty:5,value:9},{id:'junk',penalty:5,value:2.1e9}],checkedCount:6},900);
   if(cmd==='speedStart'){window.__sp=0;return w(true,50);}
   if(cmd==='speedStatus'){const n=++window.__sp;return w({running:n<14,phase:n<3?'ping':n<9?'down':'up',error:'',now:n<9?n*31:n*3,ping:n>2?14:null,down:n>8?245.3:null,up:n>13?38.1:null},40);}
+  if(cmd==='autoPoints')return w({auto:'off',windows:true,protection:true},500);
+  if(cmd==='autoPointsSet')return w({auto:a,windows:true,protection:true},500);
+  if(cmd==='winPoints')return w({auto:'off',windows:a,protection:true},500);
   if(cmd==='tbwSearch'||cmd==='openAuthor')return w(true,100);
   if(cmd==='checkUpdate')return w({latest:'4.5.0',newer:true},600);
   if(cmd==='selfInstall')return w(true,3000);

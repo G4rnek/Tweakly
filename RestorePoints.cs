@@ -32,20 +32,75 @@ public static class RestorePoints
         }).OrderByDescending(x => x.id).ToArray();
     }
 
+    /// <summary>Windows domyślnie pozwala na jeden punkt na 24 h – znosimy ten limit.</summary>
+    static void AllowFrequent()
+    {
+        using var k = Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore", true);
+        k.SetValue("SystemRestorePointCreationFrequency", 0, RegistryValueKind.DWord);
+    }
+
     public static string Create(string? name)
     {
         name = new string((name ?? "").Where(c => !char.IsControl(c)).ToArray()).Trim();
         if (name.Length == 0) name = "Tweakly";
         if (name.Length > 60) name = name[..60];
-        // Windows domyślnie pozwala na jeden punkt na 24 h – znosimy ten limit
-        using (var k = Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore", true))
-            k.SetValue("SystemRestorePointCreationFrequency", 0, RegistryValueKind.DWord);
+        AllowFrequent();
         // apostrofy (także typograficzne) trzeba w PowerShellu podwoić
         var quoted = System.Text.RegularExpressions.Regex.Replace(name, "['‘’‚‛]", "$0$0");
         var r = Ps("$ErrorActionPreference='Stop'; Enable-ComputerRestore -Drive \"$env:SystemDrive\\\"; " +
                    $"Checkpoint-Computer -Description '{quoted}' -RestorePointType MODIFY_SETTINGS", 300_000);
         if (r.Code != 0) throw new InvalidOperationException("Nie udało się utworzyć punktu");
         return "Utworzono punkt przywracania";
+    }
+
+    // ───────────────────── automatyczne tworzenie ─────────────────────
+
+    const string TaskName = "Tweakly Restore Point";
+
+    public static object Auto()
+    {
+        var r = Ps("$t = Get-ScheduledTask -TaskPath '\\' -TaskName '" + TaskName + "' -ErrorAction SilentlyContinue; " +
+                   "$auto = if (-not $t -or $t.State -eq 'Disabled') { 'off' } elseif ($t.Triggers[0].CimClass.CimClassName -eq 'MSFT_TaskWeeklyTrigger') { 'weekly' } else { 'daily' }; " +
+                   @"$w = Get-ScheduledTask -TaskPath '\Microsoft\Windows\SystemRestore\' -TaskName 'SR' -ErrorAction SilentlyContinue; " +
+                   "$windows = if ($w) { [bool]($w.State -ne 'Disabled') } else { $null }; " +
+                   @"$p = (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore' -ErrorAction SilentlyContinue).RPSessionInterval; " +
+                   "ConvertTo-Json -Compress @{ auto = $auto; windows = $windows; protection = [bool]($p -ge 1) }", 60_000);
+        int start = r.Out.IndexOf('{'), end = r.Out.LastIndexOf('}');
+        if (r.Code != 0 || start < 0 || end < start) throw new InvalidOperationException("Nie udało się wczytać");
+        using var doc = JsonDocument.Parse(r.Out[start..(end + 1)]);
+        return doc.RootElement.Clone();
+    }
+
+    /// <summary>Zadanie w Harmonogramie: tylko systemowy PowerShell, żadnych plików użytkownika.</summary>
+    public static object SetAuto(string frequency)
+    {
+        string script;
+        if (frequency == "off")
+            script = "$ErrorActionPreference='Stop'; if (Get-ScheduledTask -TaskPath '\\' -TaskName '" + TaskName + "' -ErrorAction SilentlyContinue) " +
+                     "{ Unregister-ScheduledTask -TaskPath '\\' -TaskName '" + TaskName + "' -Confirm:$false }";
+        else if (frequency is "daily" or "weekly")
+        {
+            AllowFrequent();
+            var trigger = frequency == "daily" ? "-Daily -At '12:00'" : "-Weekly -DaysOfWeek Monday -At '12:00'";
+            var shell = Sys.Full("powershell").Replace("'", "''");
+            script = "$ErrorActionPreference='Stop'; Enable-ComputerRestore -Drive \"$env:SystemDrive\\\"; " +
+                     $"$a = New-ScheduledTaskAction -Execute '{shell}' -Argument '-NoProfile -NonInteractive -Command \"Checkpoint-Computer -Description ''Tweakly auto'' -RestorePointType MODIFY_SETTINGS\"'; " +
+                     $"$t = New-ScheduledTaskTrigger {trigger}; " +
+                     "$u = New-ScheduledTaskPrincipal -UserId 'S-1-5-18' -LogonType ServiceAccount -RunLevel Highest; " +
+                     "$s = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 30); " +
+                     $"Register-ScheduledTask -TaskName '{TaskName}' -Action $a -Trigger $t -Principal $u -Settings $s -Force | Out-Null";
+        }
+        else throw new InvalidOperationException("Nieznane polecenie");
+        if (Ps(script, 120_000).Code != 0) throw new InvalidOperationException("Nie udało się zmienić harmonogramu");
+        return Auto();
+    }
+
+    public static object SetWindows(bool on)
+    {
+        var verb = on ? "Enable" : "Disable";
+        var r = Ps("$ErrorActionPreference='Stop'; " + verb + @"-ScheduledTask -TaskPath '\Microsoft\Windows\SystemRestore\' -TaskName 'SR' | Out-Null", 60_000);
+        if (r.Code != 0) throw new InvalidOperationException("Nie udało się zmienić harmonogramu");
+        return Auto();
     }
 
     public static bool Delete(int id)
